@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 46 — Nanotechnology & MEMS Engineering Lab"
+abstract: "Interactive bilingual university lab: quantum-dot confinement by the Brus equation with labelled approximate material parameters, MEMS cantilever stiffness/resonance/static deflection/root stress and labelled parallel-plate pull-in, simplified MEMS accelerometer sensitivity and Brownian noise, nanoparticle surface/volume, specific surface area, Stokes-Einstein diffusion, Stokes settling and Peclet number, thin-film Arrhenius diffusion length, sheet resistance and deposition thickness, rectangular-barrier quantum tunneling/STM decay, simplified Hertz/AFM contact (explicitly not full Oliver-Pharr), strict particle-size CSV statistics with a labelled synthetic sample, and CSV/JSON export. Educational simplified/approximate models only; not real measurements or fabrication design."
+authors:
+  - name: "Mortada"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-28"
+url: "https://murtaza-omr.github.io/lab-nanotech-mems/"
+repository-code: "https://github.com/Murtaza-omr/lab-nanotech-mems"
+license: MIT
+keywords:
+  - nanotechnology
+  - MEMS
+  - quantum dot
+  - Brus equation
+  - cantilever pull-in
+  - accelerometer Brownian noise
+  - nanoparticle Stokes-Einstein
+  - thin film diffusion
+  - quantum tunneling
+  - Hertz contact
+  - MURTAZA ENGINEERING & TECHNOLOGY LABS

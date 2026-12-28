@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="nano">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 46 — مختبر هندسة تقنية النانو والأنظمة الكهروميكانيكية الدقيقة | Nanotechnology &amp; MEMS Engineering Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%23ef4444%27/%3E%3Ccircle cx=%2736%27 cy=%2744%27 r=%278%27 fill=%27white%27/%3E%3Ccircle cx=%2764%27 cy=%2744%27 r=%278%27 fill=%27white%27/%3E%3C/svg%3E">
+<meta name="description" content="Interactive bilingual university lab: quantum-dot Brus confinement, MEMS cantilever resonance and pull-in, MEMS accelerometer sensitivity and Brownian noise, nanoparticle surface/diffusion/settling, thin-film diffusion and sheet resistance, quantum tunneling/STM decay, Hertz/AFM contact, strict particle-size CSV statistics. Educational simplified models, labelled.">
+<style>
+:root{--bg:#050914;--bg2:#0a1122;--card:rgba(16,26,48,.78);--card2:rgba(20,34,62,.85);--line:rgba(125,211,252,.28);--txt:#eef6ff;--mut:#a9bedd;--em:#34d399;--ice:#7dd3fc;--vio:#a78bfa;--red:#ef4444;--amber:#fbbf24;--rad:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,rgba(167,139,250,.22),transparent 60%),radial-gradient(900px 550px at 8% 0%,rgba(52,211,153,.16),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));color:var(--txt);line-height:1.65;overflow-x:hidden}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--em),var(--ice),var(--vio));z-index:60}
+#mzGlow{position:fixed;left:0;top:0;transform:translate(-400px,-400px);width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(125,211,252,.16),transparent 65%);z-index:0}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 14px 90px}
+a{color:var(--ice)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(10,18,36,.72);backdrop-filter:blur(14px) saturate(1.4)}
+.brand{font-weight:800;letter-spacing:.04em;font-size:.92rem}
+.brand b{background:linear-gradient(90deg,var(--em),var(--ice),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{text-decoration:none;color:var(--txt);font-size:.82rem;padding:9px 12px;min-height:40px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:rgba(125,211,252,.07)}
+.nav a:hover{background:rgba(125,211,252,.18)}
+.btn{cursor:pointer;border:1px solid var(--line);color:#04121f;font-weight:800;padding:9px 16px;border-radius:12px;background:linear-gradient(120deg,var(--em),var(--ice),var(--vio),var(--em));background-size:220% 100%;animation:btnflow 5s linear infinite;position:relative;overflow:hidden;font-size:.95rem}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:rgba(125,211,252,.1);color:var(--txt);animation:none}
+@keyframes btnflow{to{background-position:220% 0}}
+.hero{margin-top:16px;border-radius:22px;padding:22px 18px 16px;position:relative;background:linear-gradient(var(--card2),var(--card2)) padding-box,conic-gradient(from var(--mz-ang,0deg),var(--em),var(--ice),var(--vio),var(--em)) border-box;border:2px solid transparent;backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.hero{animation:spinborder 9s linear infinite}
+@keyframes spinborder{to{--mz-ang:360deg}}
+.labtag{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.08em;color:#04121f;background:linear-gradient(90deg,var(--em),var(--ice));padding:3px 12px;border-radius:999px}
+h1{margin:10px 0 4px;font-size:clamp(1.55rem,5.4vw,2.7rem);line-height:1.3;background:linear-gradient(100deg,var(--em),var(--ice),var(--vio),var(--em));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleflow 7s linear infinite;filter:drop-shadow(0 0 14px rgba(125,211,252,.25))}
+@keyframes titleflow{to{background-position:240% 0}}
+.sub{color:var(--mut);margin:4px 0 10px;font-size:1rem}
+.credit{font-weight:800}
+.mz-scene{width:100%;height:300px;display:block;border-radius:16px;border:1px solid var(--line);background:radial-gradient(600px 300px at 50% 40%,rgba(52,211,153,.12),rgba(5,9,20,.65))}
+.heroacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+section.card{margin-top:18px;border:1px solid var(--line);border-radius:var(--rad);padding:18px;background:var(--card);backdrop-filter:blur(14px) saturate(1.35);box-shadow:0 12px 34px rgba(0,0,0,.38);position:relative;overflow:hidden}
+section.card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--ice),var(--vio),var(--em));background-size:220% 100%;animation:titleflow 6s linear infinite}
+h2{margin:2px 0 8px;font-size:clamp(1.15rem,3.6vw,1.5rem);display:flex;align-items:center;gap:10px}
+.ic{display:inline-flex;width:38px;height:38px;flex:0 0 38px;align-items:center;justify-content:center;border-radius:12px;background:rgba(125,211,252,.13);border:1px solid var(--line);animation:floaty 3.2s ease-in-out infinite}
+.ic svg{width:22px;height:22px;stroke:var(--ice);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.formula{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(5,10,22,.75);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.88rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#c9f7e3}
+.note{color:var(--mut);font-size:.92rem}
+.warn{border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.09);border-radius:12px;padding:9px 12px;font-size:.92rem;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.field label{display:block;font-size:.88rem;color:var(--mut);margin-bottom:4px;font-weight:700}
+.field input,.field select,.field textarea{width:100%;padding:10px;border-radius:11px;border:1px solid var(--line);background:rgba(5,10,22,.8);color:var(--txt);font-size:1rem}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ice);outline:3px solid var(--amber);outline-offset:1px}
+#csvFile:focus-visible+label{outline:3px solid var(--amber);outline-offset:2px}
+.err,.ok{word-break:break-word}
+.kpis .kpi:nth-child(3n+2){animation-delay:.7s}.kpis .kpi:nth-child(3n){animation-delay:1.4s}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.out{border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:rgba(10,20,40,.72)}
+.out .k{font-size:.82rem;color:var(--mut);font-weight:700}
+.out .v{font-size:1.14rem;font-weight:900;direction:ltr;text-align:start;word-break:break-word}
+.out .u{font-size:.8rem;color:var(--ice);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:linear-gradient(160deg,rgba(52,211,153,.13),rgba(20,34,62,.85) 55%,rgba(167,139,250,.14));animation:kpiPulse 4.5s ease-in-out infinite;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--ice),var(--vio));background-size:220% 100%;animation:titleflow 5s linear infinite}
+@keyframes kpiPulse{0%,100%{box-shadow:0 0 0 rgba(52,211,153,0)}50%{box-shadow:0 0 20px rgba(125,211,252,.35)}}
+.kpi .k{font-size:.78rem;color:var(--mut);font-weight:800;min-height:2.2em}
+.kpi .v{font-size:1.22rem;font-weight:900;direction:ltr;text-align:start;background:linear-gradient(90deg,#fff,var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word}
+.kpi .u{font-size:.76rem;color:var(--em);font-weight:800}
+canvas.chart{width:100%;height:260px;display:block;border:1px solid var(--line);border-radius:14px;background:rgba(5,10,22,.72);margin-top:12px}
+.log{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:rgba(5,10,22,.7);font-size:.88rem}
+.log li{margin:3px 0;color:var(--mut)}
+.log b{color:var(--ice)}
+textarea.csv{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:#fca5a5;font-weight:800;white-space:pre-wrap}
+.ok{color:var(--em);font-weight:800}
+footer{margin-top:22px;border:1px solid var(--line);border-radius:var(--rad);padding:18px;background:var(--card);text-align:center}
+footer .nums{direction:ltr;font-weight:900;font-size:1.05rem}
+footer a{text-decoration:none;font-weight:800}
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:3px solid rgba(255,255,255,.35);cursor:pointer;z-index:80;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 10px 30px rgba(239,68,68,.55);animation:sabBob 3s ease-in-out infinite;padding:0}
+@keyframes sabBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#sabBtn .eye{position:absolute;top:24px;width:13px;height:16px;border-radius:50%;background:#fff;overflow:hidden}
+#sabBtn .eye::after{content:"";position:absolute;left:3.5px;top:5px;width:6px;height:6px;border-radius:50%;background:#111;transform:translate(var(--px,0px),var(--py,0px))}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:14px;width:min(400px,calc(100vw - 28px));max-height:min(640px,calc(100vh - 120px));z-index:81;border:1px solid var(--line);border-radius:18px;background:rgba(9,16,33,.97);backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden}
+#sabPanel.open{display:flex}
+#sabPanel header{padding:12px 14px;background:linear-gradient(90deg,rgba(239,68,68,.35),rgba(167,139,250,.3));display:flex;justify-content:space-between;align-items:center;font-weight:900}
+#sabMsgs{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:.94rem}
+.msg{padding:9px 12px;border-radius:14px;max-width:92%;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:rgba(125,211,252,.13);border:1px solid var(--line);align-self:flex-start}
+.msg.me{background:rgba(52,211,153,.18);border:1px solid rgba(52,211,153,.4);align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.chip{min-height:40px;cursor:pointer;border:1px solid var(--line);background:rgba(125,211,252,.09);color:var(--txt);border-radius:999px;padding:5px 11px;font-size:.82rem}
+.chip:hover{background:rgba(125,211,252,.22)}
+#sabForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#sabInput{flex:1;padding:10px;border-radius:11px;border:1px solid var(--line);background:rgba(5,10,22,.85);color:var(--txt);font-size:1rem;min-width:0}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.outs{grid-template-columns:1fr 1fr}.mz-scene{height:250px}canvas.chart{height:220px}}
+@media (max-width:430px){.grid,.outs{grid-template-columns:1fr}.kpi .v{font-size:1.05rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#mzGlow{display:none}}
+</style>
+</head>
+<body>
+<div id="mzScroll"></div><div id="mzGlow"></div>
+<div class="wrap">
+<div class="topbar">
+<div class="brand"><b>MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</b> · Developer: MURTAZA</div>
+<nav class="nav" aria-label="Lab navigation">
+<a href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+<a href="#qd" data-ar="نقطة كمومية" data-en="Quantum dot">نقطة كمومية</a>
+<a href="#mems" data-ar="عارضة MEMS" data-en="MEMS beam">عارضة MEMS</a>
+<a href="#accel" data-ar="مقياس تسارع" data-en="Accelerometer">مقياس تسارع</a>
+<a href="#nano" data-ar="جسيمات نانوية" data-en="Nanoparticles">جسيمات نانوية</a>
+<a href="#film" data-ar="أغشية رقيقة" data-en="Thin films">أغشية رقيقة</a>
+<a href="#tunnel" data-ar="نفق كمومي" data-en="Tunneling">نفق كمومي</a>
+<a href="#hertz" data-ar="تلامس هيرتز" data-en="Hertz contact">تلامس هيرتز</a>
+<a href="#csv" data-ar="بيانات CSV" data-en="CSV data">بيانات CSV</a>
+</nav>
+<button class="btn ghost" id="langBtn" type="button">English</button>
+</div>
+
+<header class="hero">
+<span class="labtag">LAB 46 · NANOTECHNOLOGY &amp; MEMS</span>
+<h1 data-ar="مختبر هندسة تقنية النانو والأنظمة الكهروميكانيكية الدقيقة" data-en="Nanotechnology &amp; MEMS Engineering Lab">مختبر هندسة تقنية النانو والأنظمة الكهروميكانيكية الدقيقة</h1>
+<p class="sub" data-ar="مختبر جامعي تفاعلي: حصر كمومي بنقاط كمومية، عوارض MEMS ورنين وانهيار كهروستاتيكي، مقياس تسارع وضوضاء براونية، جسيمات نانوية وانتشار وترسيب، أغشية رقيقة، نفق كمومي/STM، تلامس هيرتز/AFM، وإحصاء توزيع أحجام من CSV صارم — كلها محسوبة حياً من مدخلاتك." data-en="An interactive university lab: quantum-dot confinement, MEMS cantilever resonance and electrostatic pull-in, accelerometer sensitivity and Brownian noise, nanoparticle surface/diffusion/settling, thin films, quantum tunneling/STM, Hertz/AFM contact, and strict particle-size CSV statistics — all computed live from your inputs.">مختبر جامعي تفاعلي: حصر كمومي بنقاط كمومية، عوارض MEMS ورنين وانهيار كهروستاتيكي، مقياس تسارع وضوضاء براونية، جسيمات نانوية وانتشار وترسيب، أغشية رقيقة، نفق كمومي/STM، تلامس هيرتز/AFM، وإحصاء توزيع أحجام من CSV صارم — كلها محسوبة حياً من مدخلاتك.</p>
+<p class="credit"><span data-ar="المطور مرتضى" data-en="المطور مرتضى">المطور مرتضى</span> / Developer Mortada · Developer: MURTAZA</p>
+<canvas class="mz-scene" id="heroScene" role="img" aria-label="Animated nanotechnology and MEMS scene: crystal lattice, nanoparticles and a vibrating cantilever"></canvas>
+<div class="heroacts">
+<a class="btn" href="#dashboard" style="text-decoration:none" data-ar="افتح لوحة التحكم" data-en="Open the dashboard">افتح لوحة التحكم</a>
+<button class="btn ghost" id="heroSample" type="button" data-ar="جرّب عيّنة أحجام اصطناعية موسومة" data-en="Try the labelled synthetic size sample">جرّب عيّنة أحجام اصطناعية موسومة</button>
+</div>
+<div class="warn" data-ar="⚠ نماذج تعليمية مبسّطة/تقريبية موسومة بحدود موثقة في كل قسم — ليست قياسات حقيقية ولا تصميم تصنيع ولا بديل محاكاة FEM/TCAD أو مهندس مختص. معاملات المواد المسبقة تقريبية." data-en="⚠ Educational simplified/approximate models, labelled with documented limits in every section — not real measurements, not fabrication design, and not a substitute for FEM/TCAD simulation or a specialist engineer. Preset material parameters are approximate.">⚠ نماذج تعليمية مبسّطة/تقريبية موسومة بحدود موثقة في كل قسم — ليست قياسات حقيقية ولا تصميم تصنيع ولا بديل محاكاة FEM/TCAD أو مهندس مختص. معاملات المواد المسبقة تقريبية.</div>
+</header>
+
+<section class="card" id="dashboard">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span data-ar="لوحة التحكم الحية — 18 مؤشراً محسوباً" data-en="Live dashboard — 18 computed indicators">لوحة التحكم الحية — 18 مؤشراً محسوباً</span></h2>
+<p class="note" data-ar="كل مؤشر محسوب فعلياً من مدخلات الأقسام أدناه ويتحدث فوراً مع كل تغيير — لا أرقام زينة. المنحنى: طاقة فجوة النقطة الكمومية (Brus) مقابل نصف القطر مع علامة عند نصف قطرك الحالي." data-en="Every indicator is actually computed from the section inputs below and updates instantly with each change — no decorative numbers. Curve: quantum-dot band gap (Brus) vs radius, marked at your current radius.">كل مؤشر محسوب فعلياً من مدخلات الأقسام أدناه ويتحدث فوراً مع كل تغيير — لا أرقام زينة. المنحنى: طاقة فجوة النقطة الكمومية (Brus) مقابل نصف القطر مع علامة عند نصف قطرك الحالي.</p>
+<div class="kpis"><div class="kpi"><div class="k" data-ar="طاقة فجوة النقطة الكمومية" data-en="Quantum-dot band gap">طاقة فجوة النقطة الكمومية</div><div class="v" id="k1">—</div><div class="u">eV</div></div><div class="kpi"><div class="k" data-ar="طول موجة الانبعاث" data-en="Emission wavelength">طول موجة الانبعاث</div><div class="v" id="k2">—</div><div class="u">nm</div></div><div class="kpi"><div class="k" data-ar="نصف قطر بور الإكسيتوني" data-en="Exciton Bohr radius">نصف قطر بور الإكسيتوني</div><div class="v" id="k3">—</div><div class="u">nm</div></div><div class="kpi"><div class="k" data-ar="جساءة عارضة MEMS" data-en="MEMS cantilever stiffness">جساءة عارضة MEMS</div><div class="v" id="k4">—</div><div class="u">N/m</div></div><div class="kpi"><div class="k" data-ar="تردد رنين العارضة" data-en="Cantilever resonance">تردد رنين العارضة</div><div class="v" id="k5">—</div><div class="u">kHz</div></div><div class="kpi"><div class="k" data-ar="جهد الانهيار pull-in" data-en="Pull-in voltage">جهد الانهيار pull-in</div><div class="v" id="k6">—</div><div class="u">V</div></div><div class="kpi"><div class="k" data-ar="حساسية مقياس التسارع" data-en="Accelerometer sensitivity">حساسية مقياس التسارع</div><div class="v" id="k7">—</div><div class="u">µm/g</div></div><div class="kpi"><div class="k" data-ar="ضوضاء براونية" data-en="Brownian noise floor">ضوضاء براونية</div><div class="v" id="k8">—</div><div class="u">µg/√Hz</div></div><div class="kpi"><div class="k" data-ar="نسبة سطح/حجم الجسيم" data-en="Particle surface/volume">نسبة سطح/حجم الجسيم</div><div class="v" id="k9">—</div><div class="u">nm⁻¹</div></div><div class="kpi"><div class="k" data-ar="مساحة سطح نوعية" data-en="Specific surface area">مساحة سطح نوعية</div><div class="v" id="k10">—</div><div class="u">m²/g</div></div><div class="kpi"><div class="k" data-ar="معامل انتشار الجسيم" data-en="Particle diffusivity">معامل انتشار الجسيم</div><div class="v" id="k11">—</div><div class="u">m²/s</div></div><div class="kpi"><div class="k" data-ar="رقم بيكليه (ترسيب/انتشار)" data-en="Péclet number (settling/diffusion)">رقم بيكليه (ترسيب/انتشار)</div><div class="v" id="k12">—</div><div class="u">—</div></div><div class="kpi"><div class="k" data-ar="طول انتشار الغشاء" data-en="Film diffusion length">طول انتشار الغشاء</div><div class="v" id="k13">—</div><div class="u">nm</div></div><div class="kpi"><div class="k" data-ar="مقاومة الصفيحة" data-en="Sheet resistance">مقاومة الصفيحة</div><div class="v" id="k14">—</div><div class="u">Ω/sq</div></div><div class="kpi"><div class="k" data-ar="معامل اضمحلال النفق κ" data-en="Tunneling decay κ">معامل اضمحلال النفق κ</div><div class="v" id="k15">—</div><div class="u">nm⁻¹</div></div><div class="kpi"><div class="k" data-ar="نفاذية النفق التقريبية" data-en="Approx. tunneling transmission">نفاذية النفق التقريبية</div><div class="v" id="k16">—</div><div class="u">—</div></div><div class="kpi"><div class="k" data-ar="نصف قطر تلامس هيرتز" data-en="Hertz contact radius">نصف قطر تلامس هيرتز</div><div class="v" id="k17">—</div><div class="u">nm</div></div><div class="kpi"><div class="k" data-ar="ضغط تلامس أقصى" data-en="Peak contact pressure">ضغط تلامس أقصى</div><div class="v" id="k18">—</div><div class="u">GPa</div></div></div>
+<canvas class="chart" id="dashChart" role="img" aria-label="Brus band gap versus quantum dot radius chart"></canvas>
+<div id="globalWarn" class="err" role="alert"></div>
+<h3 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h3>
+<ul class="log" id="eventLog" aria-live="polite"></ul>
+</section>
+
+
+<section class="card" id="qd">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12h.01"/></svg></span><span data-ar="١) الحصر الكمومي — نقطة كمومية (معادلة Brus)" data-en="1) Quantum confinement — quantum dot (Brus equation)">١) الحصر الكمومي — نقطة كمومية (معادلة Brus)</span></h2>
+<div class="formula">E(R) = Eg + h²/(8R²)·(1/me* + 1/mh*) − 1.8e²/(4πεε₀R)   ·   λ = hc/E   ·   aB = ε·(m₀/μ)·a₀,  1/μ = 1/me* + 1/mh*</div>
+<p class="note" data-ar="معاملات المواد المسبقة تقريبية موسومة (CdSe/ZnO/Si من أدبيات شائعة، تختلف بالمصدر) ويمكنك تعديلها. نموذج Brus: كتلة فعّالة وكرة وكولوم بسيط، بلا حد استقطاب سطحي. عند R أصغر بكثير من aB أو أقل من ~1–1.5 nm يبالغ Brus عادة في الحصر وتضعف تقريبات الكتلة الفعّالة/العازل المستمر — عامل النتائج كتقدير تعليمي لا طيف مقاس. ملحوظة: فجوة Si غير مباشرة، فـλ له حافة فجوة تقريبية لا انبعاث مباشر كـCdSe. المراجع: Brus 1984؛ Ekimov &amp; Onushchenko 1981." data-en="Preset material parameters are approximate and labelled (CdSe/ZnO/Si from common literature, source-dependent) and editable. Brus model: effective mass, sphere, simple Coulomb term, no surface-polarization term. For R far below aB or under ~1–1.5 nm, Brus typically overestimates confinement and effective-mass/continuum-dielectric approximations weaken — treat results as an educational estimate, not a measured spectrum. Note: Si has an indirect gap, so its λ is an approximate gap edge, not direct emission like CdSe. Refs: Brus 1984; Ekimov &amp; Onushchenko 1981.">معاملات المواد المسبقة تقريبية موسومة (CdSe/ZnO/Si من أدبيات شائعة، تختلف بالمصدر) ويمكنك تعديلها. نموذج Brus: كتلة فعّالة وكرة وكولوم بسيط، بلا حد استقطاب سطحي. عند R أصغر بكثير من aB أو أقل من ~1–1.5 nm يبالغ Brus عادة في الحصر وتضعف تقريبات الكتلة الفعّالة/العازل المستمر — عامل النتائج كتقدير تعليمي لا طيف مقاس. ملحوظة: فجوة Si غير مباشرة، فـλ له حافة فجوة تقريبية لا انبعاث مباشر كـCdSe. المراجع: Brus 1984؛ Ekimov &amp; Onushchenko 1981.</p>
+<div class="grid"><div class="field"><label for="qdMat" data-ar="المادة (معاملات تقريبية موسومة)" data-en="Material (labelled approximate parameters)">المادة (معاملات تقريبية موسومة)</label><select id="qdMat"><option value="cdse">CdSe</option><option value="zno">ZnO</option><option value="si">Si</option><option value="custom" data-ar="مخصص (عدّل أدناه)" data-en="Custom (edit below)">مخصص (عدّل أدناه)</option></select></div><div class="field"><label for="qdR" data-ar="نصف القطر R (nm)" data-en="Radius R (nm)">نصف القطر R (nm)</label><input id="qdR" type="number" step="any" value="3" inputmode="decimal"></div><div class="field"><label for="qdEg" data-ar="فجوة المادة الكتلية Eg (eV)" data-en="Bulk band gap Eg (eV)">فجوة المادة الكتلية Eg (eV)</label><input id="qdEg" type="number" step="any" value="1.74" inputmode="decimal"></div><div class="field"><label for="qdMe" data-ar="كتلة إلكترون فعّالة me*/m₀" data-en="Electron effective mass me*/m₀">كتلة إلكترون فعّالة me*/m₀</label><input id="qdMe" type="number" step="any" value="0.13" inputmode="decimal"></div><div class="field"><label for="qdMh" data-ar="كتلة ثقب فعّالة mh*/m₀" data-en="Hole effective mass mh*/m₀">كتلة ثقب فعّالة mh*/m₀</label><input id="qdMh" type="number" step="any" value="0.45" inputmode="decimal"></div><div class="field"><label for="qdEps" data-ar="ثابت عزل نسبي ε" data-en="Relative permittivity ε">ثابت عزل نسبي ε</label><input id="qdEps" type="number" step="any" value="10.2" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="طاقة الفجوة E(R)" data-en="Band gap E(R)">طاقة الفجوة E(R)</div><div class="v" id="qdE">—</div><div class="u">eV</div></div><div class="out"><div class="k" data-ar="طول موجة الانبعاث λ" data-en="Emission wavelength λ">طول موجة الانبعاث λ</div><div class="v" id="qdLambda">—</div><div class="u">nm</div></div><div class="out"><div class="k" data-ar="نصف قطر بور الإكسيتوني aB" data-en="Exciton Bohr radius aB">نصف قطر بور الإكسيتوني aB</div><div class="v" id="qdAB">—</div><div class="u">nm</div></div><div class="out"><div class="k" data-ar="حد الحصر الحركي" data-en="Kinetic confinement term">حد الحصر الحركي</div><div class="v" id="qdConf">—</div><div class="u">eV</div></div><div class="out"><div class="k" data-ar="حد كولوم (يُطرح)" data-en="Coulomb term (subtracted)">حد كولوم (يُطرح)</div><div class="v" id="qdCoul">—</div><div class="u">eV</div></div><div class="out"><div class="k" data-ar="نظام الحصر R/aB" data-en="Confinement regime R/aB">نظام الحصر R/aB</div><div class="v" id="qdRegime">—</div><div class="u">—</div></div></div>
+<div id="qdWarn" class="warn" role="status" style="display:none"></div>
+</section>
+
+
+<section class="card" id="mems">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6v12M3 8h14M17 8v6M13 20h8M17 14v6"/></svg></span><span data-ar="٢) عارضة MEMS كابولية — جساءة ورنين وانهيار كهروستاتيكي" data-en="2) MEMS cantilever — stiffness, resonance &amp; electrostatic pull-in">٢) عارضة MEMS كابولية — جساءة ورنين وانهيار كهروستاتيكي</span></h2>
+<div class="formula">I = w·t³/12 · k = 3EI/L³ · meff = 0.2427·m_beam + m_tip · f₀ = (1/2π)√(k/meff) · δ = F/k · σmax = 6FL/(w·t²) · V_pull-in = √(8k·g³/(27ε₀A)), A = L·w · Fe = ε₀A·V²/(2(g−δ)²)</div>
+<p class="note" data-ar="نظرية عارضة أويلر–برنولي الخطية (انحرافات صغيرة، تثبيت مثالي، بلا إجهاد متبقٍّ أو تخميد هواء/ضغط). عامل الكتلة الفعّالة 0.2427 للنمط الأول لعارضة منتظمة. الانهيار والقوة بنموذج صفيحة متوازية موسوم: يهمل الحواف (fringing) وتوزع الانحراف على طول العارضة وانحناءها — تقدير مرتبة مقدار، لا تصميم تشغيل. وδ في Fe هي الانحراف الميكانيكي من القوة الطرفية فقط، بلا حل توازن كهروميكانيكي ذاتي الاتساق. مراجع: Senturia, Microsystem Design؛ Gere &amp; Goodno." data-en="Linear Euler–Bernoulli beam theory (small deflections, ideal clamp, no residual stress or air/squeeze-film damping). Effective-mass factor 0.2427 is the first mode of a uniform cantilever. Pull-in and force use a labelled parallel-plate model: it neglects fringing, deflection distribution along the beam and its curvature — an order-of-magnitude estimate, not actuation design. δ in Fe is the mechanical deflection from the tip force only, with no self-consistent electromechanical equilibrium solve. Refs: Senturia, Microsystem Design; Gere &amp; Goodno.">نظرية عارضة أويلر–برنولي الخطية (انحرافات صغيرة، تثبيت مثالي، بلا إجهاد متبقٍّ أو تخميد هواء/ضغط). عامل الكتلة الفعّالة 0.2427 للنمط الأول لعارضة منتظمة. الانهيار والقوة بنموذج صفيحة متوازية موسوم: يهمل الحواف (fringing) وتوزع الانحراف على طول العارضة وانحناءها — تقدير مرتبة مقدار، لا تصميم تشغيل. وδ في Fe هي الانحراف الميكانيكي من القوة الطرفية فقط، بلا حل توازن كهروميكانيكي ذاتي الاتساق. مراجع: Senturia, Microsystem Design؛ Gere &amp; Goodno.</p>
+<div class="grid"><div class="field"><label for="bmL" data-ar="الطول L (µm)" data-en="Length L (µm)">الطول L (µm)</label><input id="bmL" type="number" step="any" value="200" inputmode="decimal"></div><div class="field"><label for="bmW" data-ar="العرض w (µm)" data-en="Width w (µm)">العرض w (µm)</label><input id="bmW" type="number" step="any" value="20" inputmode="decimal"></div><div class="field"><label for="bmT" data-ar="السماكة t (µm)" data-en="Thickness t (µm)">السماكة t (µm)</label><input id="bmT" type="number" step="any" value="2" inputmode="decimal"></div><div class="field"><label for="bmE" data-ar="معامل يونغ E (GPa)" data-en="Young modulus E (GPa)">معامل يونغ E (GPa)</label><input id="bmE" type="number" step="any" value="170" inputmode="decimal"></div><div class="field"><label for="bmRho" data-ar="الكثافة ρ (kg/m³)" data-en="Density ρ (kg/m³)">الكثافة ρ (kg/m³)</label><input id="bmRho" type="number" step="any" value="2330" inputmode="decimal"></div><div class="field"><label for="bmTip" data-ar="كتلة طرفية إضافية (µg)" data-en="Added tip mass (µg)">كتلة طرفية إضافية (µg)</label><input id="bmTip" type="number" step="any" value="0" inputmode="decimal"></div><div class="field"><label for="bmF" data-ar="قوة طرفية F (µN)" data-en="Tip force F (µN)">قوة طرفية F (µN)</label><input id="bmF" type="number" step="any" value="1" inputmode="decimal"></div><div class="field"><label for="bmGap" data-ar="فجوة القطب g (µm)" data-en="Electrode gap g (µm)">فجوة القطب g (µm)</label><input id="bmGap" type="number" step="any" value="2" inputmode="decimal"></div><div class="field"><label for="bmV" data-ar="جهد التشغيل V (V)" data-en="Drive voltage V (V)">جهد التشغيل V (V)</label><input id="bmV" type="number" step="any" value="5" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="الجساءة k" data-en="Stiffness k">الجساءة k</div><div class="v" id="bmK">—</div><div class="u">N/m</div></div><div class="out"><div class="k" data-ar="تردد الرنين f₀" data-en="Resonance f₀">تردد الرنين f₀</div><div class="v" id="bmF0">—</div><div class="u">kHz</div></div><div class="out"><div class="k" data-ar="انحراف ساكن δ" data-en="Static deflection δ">انحراف ساكن δ</div><div class="v" id="bmDefl">—</div><div class="u">µm</div></div><div class="out"><div class="k" data-ar="إجهاد أقصى عند الجذر" data-en="Peak root stress">إجهاد أقصى عند الجذر</div><div class="v" id="bmStress">—</div><div class="u">MPa</div></div><div class="out"><div class="k" data-ar="جهد الانهيار pull-in" data-en="Pull-in voltage">جهد الانهيار pull-in</div><div class="v" id="bmVpi">—</div><div class="u">V</div></div><div class="out"><div class="k" data-ar="قوة كهروستاتيكية عند V وδ" data-en="Electrostatic force at V, δ">قوة كهروستاتيكية عند V وδ</div><div class="v" id="bmFe">—</div><div class="u">µN</div></div><div class="out"><div class="k" data-ar="كتلة فعّالة meff" data-en="Effective mass meff">كتلة فعّالة meff</div><div class="v" id="bmMeff">—</div><div class="u">kg</div></div></div>
+<canvas class="chart" id="bmChart" role="img" aria-label="Cantilever static deflection shape chart"></canvas><div id="bmWarn" class="warn" role="status" style="display:none"></div>
+</section>
+
+
+<section class="card" id="accel">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v10M8 9l4 4 4-4M5 21h14"/></svg></span><span data-ar="٣) مقياس تسارع MEMS مبسّط — حساسية وضوضاء براونية" data-en="3) Simplified MEMS accelerometer — sensitivity &amp; Brownian noise">٣) مقياس تسارع MEMS مبسّط — حساسية وضوضاء براونية</span></h2>
+<div class="formula">f₀ = (1/2π)√(k/m) · x/g = m·g₀/k · C₀ = ε₀A/g · ΔC/g ≈ 2C₀·(x/g)/g (differential, small-signal) · a_n = √(4kB·T·ω₀/(m·Q))  [m/s²/√Hz]</div>
+<p class="note" data-ar="نموذج كتلة–نابض–مخمّد أحادي المحور موسوم ومبسّط: حساسية سعوية خطية إشارة صغيرة لتفاضلي مثالي، وضوضاء براونية حرارية-ميكانيكية فقط (بلا ضوضاء قراءة إلكترونية أو 1/f أو انجراف حرارة). Q وT مدخلان منك. مرجع: Gabrielson 1993 لضوضاء الحساسات الميكانيكية الدقيقة." data-en="Labelled simplified single-axis mass–spring–damper model: small-signal linear capacitive sensitivity for an ideal differential pair, and thermomechanical Brownian noise only (no readout electronics noise, 1/f, or temperature drift). Q and T are your inputs. Ref: Gabrielson 1993 on micromechanical sensor noise.">نموذج كتلة–نابض–مخمّد أحادي المحور موسوم ومبسّط: حساسية سعوية خطية إشارة صغيرة لتفاضلي مثالي، وضوضاء براونية حرارية-ميكانيكية فقط (بلا ضوضاء قراءة إلكترونية أو 1/f أو انجراف حرارة). Q وT مدخلان منك. مرجع: Gabrielson 1993 لضوضاء الحساسات الميكانيكية الدقيقة.</p>
+<div class="grid"><div class="field"><label for="acM" data-ar="كتلة إثبات m (µg)" data-en="Proof mass m (µg)">كتلة إثبات m (µg)</label><input id="acM" type="number" step="any" value="5" inputmode="decimal"></div><div class="field"><label for="acK" data-ar="جساءة نابض k (N/m)" data-en="Spring stiffness k (N/m)">جساءة نابض k (N/m)</label><input id="acK" type="number" step="any" value="0.5" inputmode="decimal"></div><div class="field"><label for="acQ" data-ar="عامل جودة Q" data-en="Quality factor Q">عامل جودة Q</label><input id="acQ" type="number" step="any" value="100" inputmode="decimal"></div><div class="field"><label for="acT" data-ar="حرارة T (K)" data-en="Temperature T (K)">حرارة T (K)</label><input id="acT" type="number" step="any" value="298.15" inputmode="decimal"></div><div class="field"><label for="acA" data-ar="مساحة قطب A (mm²)" data-en="Electrode area A (mm²)">مساحة قطب A (mm²)</label><input id="acA" type="number" step="any" value="0.04" inputmode="decimal"></div><div class="field"><label for="acGap" data-ar="فجوة g (µm)" data-en="Gap g (µm)">فجوة g (µm)</label><input id="acGap" type="number" step="any" value="2" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="تردد طبيعي f₀" data-en="Natural frequency f₀">تردد طبيعي f₀</div><div class="v" id="acF0">—</div><div class="u">Hz</div></div><div class="out"><div class="k" data-ar="حساسية إزاحة" data-en="Displacement sensitivity">حساسية إزاحة</div><div class="v" id="acSens">—</div><div class="u">µm/g</div></div><div class="out"><div class="k" data-ar="سعة اسمية C₀" data-en="Nominal capacitance C₀">سعة اسمية C₀</div><div class="v" id="acC0">—</div><div class="u">fF</div></div><div class="out"><div class="k" data-ar="حساسية سعوية تفاضلية تقريبية" data-en="Approx. differential capacitive sensitivity">حساسية سعوية تفاضلية تقريبية</div><div class="v" id="acDC">—</div><div class="u">fF/g</div></div><div class="out"><div class="k" data-ar="كثافة ضوضاء تسارع براونية" data-en="Brownian acceleration noise density">كثافة ضوضاء تسارع براونية</div><div class="v" id="acNoise">—</div><div class="u">µg/√Hz</div></div></div>
+<div id="acWarn" class="warn" role="status" style="display:none"></div>
+</section>
+
+
+<section class="card" id="nano">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><span data-ar="٤) جسيمات نانوية — سطح وانتشار وترسيب" data-en="4) Nanoparticles — surface, diffusion &amp; settling">٤) جسيمات نانوية — سطح وانتشار وترسيب</span></h2>
+<div class="formula">S/V = 6/d · SSA = 6/(ρ·d) · D = kB·T/(3π·η·d)  (Stokes–Einstein) · vs = (ρ−ρf)·g₀·d²/(18η)  (Stokes) · Pe = |vs|·d/D · L_diff(1h) = √(2D·3600)</div>
+<p class="note" data-ar="كرات ملساء أحادية الحجم. Stokes–Einstein وStokes يفترضان وسطاً مستمراً ولا انزلاق؛ عند أحجام نانوية صغيرة جداً أو لزوجات/واجهات معقدة قد تنحرف القيم الفعلية (انزلاق، طبقة ممتزة، شحنة سطحية، تجمّع). إشارة vs سالبة تعني صعوداً/قشطاً (creaming) إذا ρ أصغر من ρf. مراجع: Einstein 1905؛ Stokes 1851؛ Hunter, Foundations of Colloid Science." data-en="Smooth monodisperse spheres. Stokes–Einstein and Stokes assume a continuum medium with no slip; at very small nanoscale sizes or complex viscosities/interfaces, real values can deviate (slip, adsorbed layer, surface charge, aggregation). Negative vs means rising/creaming when ρ &lt; ρf. Refs: Einstein 1905; Stokes 1851; Hunter, Foundations of Colloid Science.">كرات ملساء أحادية الحجم. Stokes–Einstein وStokes يفترضان وسطاً مستمراً ولا انزلاق؛ عند أحجام نانوية صغيرة جداً أو لزوجات/واجهات معقدة قد تنحرف القيم الفعلية (انزلاق، طبقة ممتزة، شحنة سطحية، تجمّع). إشارة vs سالبة تعني صعوداً/قشطاً (creaming) إذا ρ أصغر من ρf. مراجع: Einstein 1905؛ Stokes 1851؛ Hunter, Foundations of Colloid Science.</p>
+<div class="grid"><div class="field"><label for="npD" data-ar="قطر الجسيم d (nm)" data-en="Particle diameter d (nm)">قطر الجسيم d (nm)</label><input id="npD" type="number" step="any" value="20" inputmode="decimal"></div><div class="field"><label for="npRho" data-ar="كثافة الجسيم ρ (kg/m³)" data-en="Particle density ρ (kg/m³)">كثافة الجسيم ρ (kg/m³)</label><input id="npRho" type="number" step="any" value="5000" inputmode="decimal"></div><div class="field"><label for="npEta" data-ar="لزوجة السائل η (mPa·s)" data-en="Fluid viscosity η (mPa·s)">لزوجة السائل η (mPa·s)</label><input id="npEta" type="number" step="any" value="1" inputmode="decimal"></div><div class="field"><label for="npT" data-ar="حرارة T (K)" data-en="Temperature T (K)">حرارة T (K)</label><input id="npT" type="number" step="any" value="298.15" inputmode="decimal"></div><div class="field"><label for="npRhoF" data-ar="كثافة السائل ρf (kg/m³)" data-en="Fluid density ρf (kg/m³)">كثافة السائل ρf (kg/m³)</label><input id="npRhoF" type="number" step="any" value="1000" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="نسبة سطح/حجم S/V" data-en="Surface/volume S/V">نسبة سطح/حجم S/V</div><div class="v" id="npSV">—</div><div class="u">nm⁻¹</div></div><div class="out"><div class="k" data-ar="مساحة سطح نوعية SSA" data-en="Specific surface area SSA">مساحة سطح نوعية SSA</div><div class="v" id="npSSA">—</div><div class="u">m²/g</div></div><div class="out"><div class="k" data-ar="معامل انتشار D" data-en="Diffusivity D">معامل انتشار D</div><div class="v" id="npDiff">—</div><div class="u">m²/s</div></div><div class="out"><div class="k" data-ar="سرعة ترسيب Stokes vs" data-en="Stokes settling velocity vs">سرعة ترسيب Stokes vs</div><div class="v" id="npVs">—</div><div class="u">m/s</div></div><div class="out"><div class="k" data-ar="رقم بيكليه Pe=|vs|d/D" data-en="Péclet Pe=|vs|d/D">رقم بيكليه Pe=|vs|d/D</div><div class="v" id="npPe">—</div><div class="u">—</div></div><div class="out"><div class="k" data-ar="طول انتشار RMS أحادي البعد بساعة" data-en="1-hour 1-D RMS diffusion length">طول انتشار RMS أحادي البعد بساعة</div><div class="v" id="npLen">—</div><div class="u">µm</div></div></div><div id="npWarn" class="warn" role="status" style="display:none"></div>
+
+</section>
+
+
+<section class="card" id="film">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></span><span data-ar="٥) أغشية رقيقة وانتشار — أرينيوس ومقاومة صفيحة وترسيب" data-en="5) Thin films &amp; diffusion — Arrhenius, sheet resistance &amp; deposition">٥) أغشية رقيقة وانتشار — أرينيوس ومقاومة صفيحة وترسيب</span></h2>
+<div class="formula">D(T) = D₀·exp(−Ea·e/(kB·T))  [Ea in eV] · L = √(D·t) · Rs = ρ/t_film · thickness = rate × time</div>
+<p class="note" data-ar="طول الانتشار √(Dt) مقياس مرتبة مقدار لملف انتشار أحادي البعد، لا حل Fick كامل بحدود وتراكيز. D₀ وEa منك (تختلف جذرياً بالمادة/الآلية: حجمية/حدود حبيبات/سطح). Rs تفترض غشاءً منتظماً بمقاومية كتلية؛ الأغشية فائقة الرقة ترفع ρ بتشتت السطح/الحبيبات (Fuchs–Sondheimer/Mayadas–Shatzkes) — غير مشمول. مرجع: Ohring &amp; Kasprzak, Reliability and Failure of Electronic Materials." data-en="Diffusion length √(Dt) is an order-of-magnitude scale for a 1-D diffusion profile, not a full Fick solution with boundaries/concentrations. D₀ and Ea are yours (they vary hugely by material/mechanism: bulk/grain-boundary/surface). Rs assumes a uniform film with bulk resistivity; ultrathin films raise ρ via surface/grain scattering (Fuchs–Sondheimer/Mayadas–Shatzkes) — not included. Ref: Ohring &amp; Kasprzak.">طول الانتشار √(Dt) مقياس مرتبة مقدار لملف انتشار أحادي البعد، لا حل Fick كامل بحدود وتراكيز. D₀ وEa منك (تختلف جذرياً بالمادة/الآلية: حجمية/حدود حبيبات/سطح). Rs تفترض غشاءً منتظماً بمقاومية كتلية؛ الأغشية فائقة الرقة ترفع ρ بتشتت السطح/الحبيبات (Fuchs–Sondheimer/Mayadas–Shatzkes) — غير مشمول. مرجع: Ohring &amp; Kasprzak, Reliability and Failure of Electronic Materials.</p>
+<div class="grid"><div class="field"><label for="tfD0" data-ar="معامل قبل أسي D₀ (m²/s)" data-en="Pre-exponential D₀ (m²/s)">معامل قبل أسي D₀ (m²/s)</label><input id="tfD0" type="number" step="any" value="1e-7" inputmode="decimal"></div><div class="field"><label for="tfEa" data-ar="طاقة تنشيط Ea (eV)" data-en="Activation energy Ea (eV)">طاقة تنشيط Ea (eV)</label><input id="tfEa" type="number" step="any" value="1.5" inputmode="decimal"></div><div class="field"><label for="tfT" data-ar="حرارة T (K)" data-en="Temperature T (K)">حرارة T (K)</label><input id="tfT" type="number" step="any" value="800" inputmode="decimal"></div><div class="field"><label for="tfTime" data-ar="زمن انتشار t (s)" data-en="Diffusion time t (s)">زمن انتشار t (s)</label><input id="tfTime" type="number" step="any" value="3600" inputmode="decimal"></div><div class="field"><label for="tfRho" data-ar="مقاومية الغشاء ρ (Ω·m)" data-en="Film resistivity ρ (Ω·m)">مقاومية الغشاء ρ (Ω·m)</label><input id="tfRho" type="number" step="any" value="1.7e-8" inputmode="decimal"></div><div class="field"><label for="tfThick" data-ar="سماكة غشاء لـRs (nm)" data-en="Film thickness for Rs (nm)">سماكة غشاء لـRs (nm)</label><input id="tfThick" type="number" step="any" value="100" inputmode="decimal"></div><div class="field"><label for="tfRate" data-ar="معدل ترسيب (nm/min)" data-en="Deposition rate (nm/min)">معدل ترسيب (nm/min)</label><input id="tfRate" type="number" step="any" value="5" inputmode="decimal"></div><div class="field"><label for="tfDepTime" data-ar="زمن ترسيب (min)" data-en="Deposition time (min)">زمن ترسيب (min)</label><input id="tfDepTime" type="number" step="any" value="20" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="انتشارية D(T)" data-en="Diffusivity D(T)">انتشارية D(T)</div><div class="v" id="tfD">—</div><div class="u">m²/s</div></div><div class="out"><div class="k" data-ar="طول انتشار √(Dt)" data-en="Diffusion length √(Dt)">طول انتشار √(Dt)</div><div class="v" id="tfL">—</div><div class="u">nm</div></div><div class="out"><div class="k" data-ar="مقاومة صفيحة Rs=ρ/t" data-en="Sheet resistance Rs=ρ/t">مقاومة صفيحة Rs=ρ/t</div><div class="v" id="tfRs">—</div><div class="u">Ω/sq</div></div><div class="out"><div class="k" data-ar="سماكة مترسبة" data-en="Deposited thickness">سماكة مترسبة</div><div class="v" id="tfOut">—</div><div class="u">nm</div></div></div>
+
+</section>
+
+
+<section class="card" id="tunnel">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg></span><span data-ar="٦) نفق كمومي / STM — اضمحلال أسي مع المسافة" data-en="6) Quantum tunneling / STM — exponential decay with distance">٦) نفق كمومي / STM — اضمحلال أسي مع المسافة</span></h2>
+<div class="formula">κ = √(2·mₑ·φ·e)/ħ  [φ in eV] · T ≈ exp(−2κd) · I(d+Δ)/I(d) ≈ exp(−2κΔ) · decade distance = ln(10)/(2κ)</div>
+<p class="note" data-ar="نموذج حاجز مستطيل موسوم بكتلة إلكترون حرة وφ حاجز فعّال واحد: يهمل جهد الانحياز وشكل الحاجز الحقيقي وكثافة الحالات والرنين. النفاذية مرتبة مقدار نسبية، ليست تيار STM مطلقاً (يحتاج DOS الطرف/العينة وعنصر مصفوفة). مراجع: Tersoff &amp; Hamann 1985؛ Binnig &amp; Rohrer 1982." data-en="Labelled rectangular-barrier model with free-electron mass and a single effective barrier φ: it neglects bias voltage, real barrier shape, density of states and resonances. Transmission is a relative order of magnitude, not an absolute STM current (that needs tip/sample DOS and a matrix element). Refs: Tersoff &amp; Hamann 1985; Binnig &amp; Rohrer 1982.">نموذج حاجز مستطيل موسوم بكتلة إلكترون حرة وφ حاجز فعّال واحد: يهمل جهد الانحياز وشكل الحاجز الحقيقي وكثافة الحالات والرنين. النفاذية مرتبة مقدار نسبية، ليست تيار STM مطلقاً (يحتاج DOS الطرف/العينة وعنصر مصفوفة). مراجع: Tersoff &amp; Hamann 1985؛ Binnig &amp; Rohrer 1982.</p>
+<div class="grid"><div class="field"><label for="tnPhi" data-ar="ارتفاع حاجز فعّال φ (eV)" data-en="Effective barrier height φ (eV)">ارتفاع حاجز فعّال φ (eV)</label><input id="tnPhi" type="number" step="any" value="4" inputmode="decimal"></div><div class="field"><label for="tnD" data-ar="مسافة فجوة d (nm)" data-en="Gap distance d (nm)">مسافة فجوة d (nm)</label><input id="tnD" type="number" step="any" value="0.5" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="معامل اضمحلال κ" data-en="Decay constant κ">معامل اضمحلال κ</div><div class="v" id="tnKappa">—</div><div class="u">nm⁻¹</div></div><div class="out"><div class="k" data-ar="نفاذية تقريبية exp(−2κd)" data-en="Approx. transmission exp(−2κd)">نفاذية تقريبية exp(−2κd)</div><div class="v" id="tnT">—</div><div class="u">—</div></div><div class="out"><div class="k" data-ar="نسبة تيار عند +0.1 nm" data-en="Current ratio at +0.1 nm">نسبة تيار عند +0.1 nm</div><div class="v" id="tnRatio">—</div><div class="u">×</div></div><div class="out"><div class="k" data-ar="مسافة هبوط عقد واحد" data-en="One-decade decay distance">مسافة هبوط عقد واحد</div><div class="v" id="tnDecade">—</div><div class="u">nm</div></div></div>
+
+</section>
+
+
+<section class="card" id="hertz">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4a6 6 0 0 1 6 6c0 4-6 8-6 8s-6-4-6-8a6 6 0 0 1 6-6zM4 21h16"/></svg></span><span data-ar="٧) تلامس هيرتز / AFM مبسّط موسوم" data-en="7) Labelled simplified Hertz / AFM contact">٧) تلامس هيرتز / AFM مبسّط موسوم</span></h2>
+<div class="formula">a = (3·F·R/(4E*))^(1/3) · p_max = 3F/(2πa²) · k_contact = 2E*·a · δ = a²/R · 1/E* = (1−ν₁²)/E₁ + (1−ν₂²)/E₂</div>
+<p class="note" data-ar="هيرتز مرن: كرة/طرف كروي على نصف فضاء، التصاق مهمل، تشوه صغير، لا لدونة. ليس بديل Oliver–Pharr الكامل لتحليل الانغراس النانوي (لا منحنى حمل–إزاحة ولا صلادة/معامل من تفريغ) — صراحةً. عند أطراف نانوية قد تهيمن قوى الالتصاق (JKR/DMT) فيلزم نموذج آخر. مراجع: Hertz 1882؛ Johnson, Contact Mechanics؛ Oliver &amp; Pharr 1992 (للمقارنة فقط)." data-en="Elastic Hertz: sphere/spherical tip on a half-space, adhesion neglected, small deformation, no plasticity. Explicitly not a substitute for full Oliver–Pharr nanoindentation analysis (no load–displacement curve, no hardness/modulus from unloading). At nanoscale tips adhesion forces (JKR/DMT) can dominate and another model is needed. Refs: Hertz 1882; Johnson, Contact Mechanics; Oliver &amp; Pharr 1992 (comparison only).">هيرتز مرن: كرة/طرف كروي على نصف فضاء، التصاق مهمل، تشوه صغير، لا لدونة. ليس بديل Oliver–Pharr الكامل لتحليل الانغراس النانوي (لا منحنى حمل–إزاحة ولا صلادة/معامل من تفريغ) — صراحةً. عند أطراف نانوية قد تهيمن قوى الالتصاق (JKR/DMT) فيلزم نموذج آخر. مراجع: Hertz 1882؛ Johnson, Contact Mechanics؛ Oliver &amp; Pharr 1992 (للمقارنة فقط).</p>
+<div class="grid"><div class="field"><label for="hzR" data-ar="نصف قطر الطرف R (nm)" data-en="Tip radius R (nm)">نصف قطر الطرف R (nm)</label><input id="hzR" type="number" step="any" value="20" inputmode="decimal"></div><div class="field"><label for="hzEstar" data-ar="معامل مختزَل E* (GPa)" data-en="Reduced modulus E* (GPa)">معامل مختزَل E* (GPa)</label><input id="hzEstar" type="number" step="any" value="50" inputmode="decimal"></div><div class="field"><label for="hzF" data-ar="حمل F (nN)" data-en="Load F (nN)">حمل F (nN)</label><input id="hzF" type="number" step="any" value="100" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="نصف قطر تلامس a" data-en="Contact radius a">نصف قطر تلامس a</div><div class="v" id="hzA">—</div><div class="u">nm</div></div><div class="out"><div class="k" data-ar="ضغط أقصى p_max" data-en="Peak pressure p_max">ضغط أقصى p_max</div><div class="v" id="hzPmax">—</div><div class="u">GPa</div></div><div class="out"><div class="k" data-ar="جساءة تلامس k=2E*a" data-en="Contact stiffness k=2E*a">جساءة تلامس k=2E*a</div><div class="v" id="hzK">—</div><div class="u">N/m</div></div><div class="out"><div class="k" data-ar="انغراس δ=a²/R" data-en="Indentation δ=a²/R">انغراس δ=a²/R</div><div class="v" id="hzDelta">—</div><div class="u">nm</div></div></div><div id="hzWarn" class="warn" role="status" style="display:none"></div>
+
+</section>
+
+<section class="card" id="csv">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V12M9 20V6M14 20v-9M19 20V9M2 20h20"/></svg></span><span data-ar="٨) توزيع أحجام جسيمات — استيراد CSV صارم" data-en="8) Particle-size distribution — strict CSV import">٨) توزيع أحجام جسيمات — استيراد CSV صارم</span></h2>
+<div class="formula">diameter_nm
+12.4
+18.9
+...   →  mean · median · sample std (n−1) · D10/D50/D90 (number-based, linear-interpolation percentiles) · CV = std/mean</div>
+<p class="note" data-ar="الصق CSV بعمود واحد عنوانه بالضبط diameter_nm أو ارفع ملفاً (يُحلَّل فوراً). الرفض صارم وبلا تطبيع صامت: صفوف فاسدة/غير رقمية/≤0/غير منتهية (بما فيها 1e-999 التي تنهار لصفر و1e999) أو أعمدة إضافية أو عنوان خاطئ = رفض كامل برسالة تحدد الصف. لا تُحذف ولا تُصحَّح أي قيمة بصمت." data-en="Paste a one-column CSV headed exactly diameter_nm, or upload a file (analyzed immediately). Rejection is strict with no silent normalization: malformed/non-numeric/≤0/non-finite rows (including 1e-999 underflowing to zero and 1e999), extra columns, or a wrong header = full rejection with a message naming the row. Nothing is silently dropped or fixed.">الصق CSV بعمود واحد عنوانه بالضبط diameter_nm أو ارفع ملفاً (يُحلَّل فوراً). الرفض صارم وبلا تطبيع صامت: صفوف فاسدة/غير رقمية/≤0/غير منتهية (بما فيها 1e-999 التي تنهار لصفر و1e999) أو أعمدة إضافية أو عنوان خاطئ = رفض كامل برسالة تحدد الصف. لا تُحذف ولا تُصحَّح أي قيمة بصمت.</p>
+<div class="field"><label for="csvText" data-ar="نص CSV (diameter_nm)" data-en="CSV text (diameter_nm)">نص CSV (diameter_nm)</label>
+<textarea class="csv" id="csvText" spellcheck="false" placeholder="diameter_nm&#10;12.4&#10;18.9&#10;21.0"></textarea></div>
+<div class="heroacts">
+<button class="btn" id="csvAnalyze" type="button" data-ar="حلّل CSV" data-en="Analyze CSV">حلّل CSV</button>
+<button class="btn ghost" id="csvSample" type="button" data-ar="حمّل عيّنة اصطناعية موسومة" data-en="Load labelled synthetic sample">حمّل عيّنة اصطناعية موسومة</button>
+<button class="btn ghost" id="csvClear" type="button" data-ar="مسح" data-en="Clear">مسح</button>
+<span style="position:relative;display:inline-block"><input id="csvFile" type="file" accept=".csv,text/csv,text/plain" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer" aria-label="Upload CSV file"><label class="btn ghost" for="csvFile" style="display:inline-block" data-ar="ارفع ملف CSV" data-en="Upload CSV file">ارفع ملف CSV</label></span>
+</div>
+<div id="csvStatus" role="alert" style="margin-top:10px"></div>
+<div class="outs">
+<div class="out"><div class="k" data-ar="عدد الجسيمات n" data-en="Particle count n">عدد الجسيمات n</div><div class="v" id="csN">—</div><div class="u">—</div></div>
+<div class="out"><div class="k" data-ar="متوسط mean" data-en="Mean">متوسط mean</div><div class="v" id="csMean">—</div><div class="u">nm</div></div>
+<div class="out"><div class="k" data-ar="وسيط median = D50" data-en="Median = D50">وسيط median = D50</div><div class="v" id="csMedian">—</div><div class="u">nm</div></div>
+<div class="out"><div class="k" data-ar="انحراف معياري عيّنة std" data-en="Sample std dev">انحراف معياري عيّنة std</div><div class="v" id="csStd">—</div><div class="u">nm</div></div>
+<div class="out"><div class="k">D10</div><div class="v" id="csD10">—</div><div class="u">nm</div></div>
+<div class="out"><div class="k">D90</div><div class="v" id="csD90">—</div><div class="u">nm</div></div>
+<div class="out"><div class="k" data-ar="معامل اختلاف CV" data-en="Coefficient of variation CV">معامل اختلاف CV</div><div class="v" id="csCV">—</div><div class="u">%</div></div>
+<div class="out"><div class="k" data-ar="أدنى / أقصى" data-en="Min / max">أدنى / أقصى</div><div class="v" id="csMinMax">—</div><div class="u">nm</div></div>
+</div>
+<canvas class="chart" id="histChart" role="img" aria-label="Particle size histogram chart"></canvas>
+</section>
+
+<section class="card" id="export">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span><span data-ar="٩) تصدير النتائج الحالية" data-en="9) Export current results">٩) تصدير النتائج الحالية</span></h2>
+<p class="note" data-ar="يصدّر فعلياً كل المدخلات والنتائج الحالية (وإحصاء CSV إن حُلّل) كملف CSV أو JSON ينزّل على جهازك. القيم النصية في CSV معقّمة ضد حقن الصيغ." data-en="Actually exports all current inputs and results (plus CSV statistics if analyzed) as a CSV or JSON file downloaded to your device. Text values in the CSV are sanitized against formula injection.">يصدّر فعلياً كل المدخلات والنتائج الحالية (وإحصاء CSV إن حُلّل) كملف CSV أو JSON ينزّل على جهازك. القيم النصية في CSV معقّمة ضد حقن الصيغ.</p>
+<div class="heroacts">
+<button class="btn" id="expCsv" type="button" data-ar="نزّل CSV" data-en="Download CSV">نزّل CSV</button>
+<button class="btn" id="expJson" type="button" data-ar="نزّل JSON" data-en="Download JSON">نزّل JSON</button>
+</div>
+<div id="expStatus" class="ok" role="status" style="margin-top:8px"></div>
+<h3 data-ar="مراجع علمية مختصرة" data-en="Selected scientific references">مراجع علمية مختصرة</h3>
+<p class="note">Brus, J. Chem. Phys. 80 (1984) · Ekimov &amp; Onushchenko, JETP Lett. 34 (1981) · Senturia, <i>Microsystem Design</i> (2001) · Gabrielson, IEEE Trans. Electron Devices 40 (1993) · Einstein, Ann. Phys. 17 (1905) · Stokes (1851) · Tersoff &amp; Hamann, Phys. Rev. Lett. 50 (1983) / Phys. Rev. B 31 (1985) · Binnig &amp; Rohrer, Helv. Phys. Acta 55 (1982) · Hertz (1882) · Johnson, <i>Contact Mechanics</i> (1985) · Oliver &amp; Pharr, J. Mater. Res. 7 (1992) · Ohring &amp; Kasprzak (2015). <span data-ar="التفاصيل وحدود كل نموذج في docs/MODEL_NOTES.md وdocs/REFERENCES.md بالمستودع." data-en="Details and per-model limits are in docs/MODEL_NOTES.md and docs/REFERENCES.md in the repository.">التفاصيل وحدود كل نموذج في docs/MODEL_NOTES.md وdocs/REFERENCES.md بالمستودع.</span></p>
+</section>
+
+<footer>
+<p class="credit"><span data-ar="المطور مرتضى" data-en="المطور مرتضى">المطور مرتضى</span> / Developer Mortada · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</p>
+<p><a href="https://murtaza-omr.github.io/lab-nanotech-mems/" data-ar="المعاينة" data-en="Preview">المعاينة</a> · <a href="https://github.com/Murtaza-omr/lab-nanotech-mems" data-ar="المستودع" data-en="Repository">المستودع</a> · <a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+<p><span data-ar="تواصل:" data-en="Contact:">تواصل:</span> <a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a></p>
+<p class="nums"><a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p class="note" data-ar="نماذج تعليمية مبسّطة موسومة — ليست قياسات حقيقية ولا تصميم تصنيع." data-en="Labelled simplified educational models — not real measurements or fabrication design.">نماذج تعليمية مبسّطة موسومة — ليست قياسات حقيقية ولا تصميم تصنيع.</p>
+</footer>
+</div>
+
+<button id="sabBtn" type="button" aria-label="صابونة AI — Sabouna AI assistant" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"></span><span class="eye r"></span></button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI">
+<header><span id="sabTitle">صابونة AI</span><button class="btn ghost" id="sabClose" type="button" aria-label="Close">✕</button></header>
+<div id="sabMsgs" aria-live="polite"></div>
+<div class="chips" id="sabChips"></div>
+<form id="sabForm"><input id="sabInput" type="text" autocomplete="off" maxlength="2000" aria-label="اسأل صابونة AI" placeholder="اسأل صابونة AI…"><button class="btn" type="submit" data-ar="إرسال" data-en="Send">إرسال</button></form>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const C={h:6.62607015e-34,c:299792458,e:1.602176634e-19,me:9.1093837015e-31,eps0:8.8541878128e-12,kB:1.380649e-23,g0:9.80665,a0nm:0.0529177,hbar:6.62607015e-34/(2*Math.PI)};
+let lang="ar",state={},csvStats=null,csvSynthetic=false,csvSorted=null,csvSnapshot=null,csvError=false,csvEdited=false;
+const MATS={cdse:{Eg:1.74,me:0.13,mh:0.45,eps:10.2},zno:{Eg:3.37,me:0.24,mh:0.59,eps:8.5},si:{Eg:1.12,me:0.26,mh:0.49,eps:11.7}};
+function fmt(x,d){if(x===null||x===undefined||!isFinite(x))return "—";if(x!==0&&(Math.abs(x)<1e-3||Math.abs(x)>=1e6))return x.toExponential(3);const r=Number(x.toFixed(d===undefined?4:d));if(r===0&&x!==0)return x.toExponential(2);return r.toLocaleString("en-US",{maximumFractionDigits:d===undefined?4:d});}
+function num(id){const v=parseFloat($(id).value);return v;}
+function set(id,val){const el=$(id);if(el)el.textContent=val;}
+const logEntries=[];
+function renderLog(){const ul=$("eventLog");if(!ul)return;ul.innerHTML="";logEntries.forEach(e=>{const li=document.createElement("li");li.innerHTML="<b>"+e.t+"</b> — ";li.appendChild(document.createTextNode(lang==="ar"?e.ar:e.en));ul.appendChild(li);});}
+function logEvent(ar,en){const t=new Date().toLocaleTimeString("en-GB");logEntries.unshift({t,ar,en});while(logEntries.length>30)logEntries.pop();renderLog();}
+function brus(Eg,mee,mhh,eps,Rnm){const R=Rnm*1e-9;const conf=C.h*C.h/(8*R*R)*(1/(mee*C.me)+1/(mhh*C.me))/C.e;const coul=1.8*C.e/(4*Math.PI*eps*C.eps0*R);const E=Eg+conf-coul;const mu=1/(1/mee+1/mhh);const aB=eps/mu*C.a0nm;return{E,conf,coul,lambda:E>0?1239.841984/E:NaN,aB,mu};}
+const POS=[["qdR","R"],["qdEg","Eg"],["qdMe","me*"],["qdMh","mh*"],["qdEps","ε"],["bmL","L"],["bmW","w"],["bmT","t"],["bmE","E"],["bmRho","ρ"],["bmGap","g"],["acM","m"],["acK","k"],["acQ","Q"],["acT","T"],["acA","A"],["acGap","g"],["npD","d"],["npRho","ρ"],["npEta","η"],["npT","T"],["npRhoF","ρf"],["tfD0","D₀"],["tfT","T"],["tfTime","t"],["tfRho","ρ"],["tfThick","t_film"],["tnPhi","φ"],["tnD","d"],["hzR","R"],["hzEstar","E*"],["hzF","F"]];
+function validate(){const bad=[];for(const[id,name]of POS){const v=num(id);if(!isFinite(v)||v<=0)bad.push(name+" ("+id+")");}
+const nonneg=[["bmTip","m_tip"],["bmF","F"],["bmV","V"],["tfEa","Ea"],["tfRate","rate"],["tfDepTime","dep. time"]];
+for(const[id,name]of nonneg){const v=num(id);if(!isFinite(v)||v<0)bad.push(name+" ("+id+")");}
+return bad;}
+function compute(){
+const bad=validate();
+if(bad.length){$("globalWarn").textContent=(lang==="ar"?"⚠ مدخلات غير صالحة (موجبة/غير سالبة ومنتهية حسب الحقل): ":"⚠ Invalid inputs (positive/non-negative and finite per field): ")+bad.join(", ");
+document.querySelectorAll(".kpi .v,.out .v").forEach(el=>{if(!/^cs/.test(el.id))el.textContent="—";});
+["qdWarn","bmWarn","acWarn","npWarn","hzWarn"].forEach(id=>{const w=$(id);if(w)w.style.display="none";});
+["dashChart","bmChart"].forEach(id=>{const cv=$(id);if(cv){const o=setupCanvas(cv);o.ctx.clearRect(0,0,o.W,o.H);}});
+state={invalid:bad};return;}
+$("globalWarn").textContent="";
+const s={};
+// 1 QD
+const qd=brus(num("qdEg"),num("qdMe"),num("qdMh"),num("qdEps"),num("qdR"));
+s.qd={material:$("qdMat").value,R_nm:num("qdR"),Eg_eV:num("qdEg"),me_rel:num("qdMe"),mh_rel:num("qdMh"),eps:num("qdEps"),E_eV:qd.E,lambda_nm:qd.lambda,aB_nm:qd.aB,confinement_eV:qd.conf,coulomb_eV:qd.coul,R_over_aB:num("qdR")/qd.aB};
+set("qdE",fmt(qd.E));set("qdLambda",fmt(qd.lambda,1));set("qdAB",fmt(qd.aB,2));set("qdConf",fmt(qd.conf));set("qdCoul",fmt(qd.coul));set("qdRegime",fmt(num("qdR")/qd.aB,3));
+const qw=$("qdWarn");const ratio=num("qdR")/qd.aB;
+if(qd.E<=0||num("qdEps")<1){qw.style.display="block";qw.textContent=lang==="ar"?"⚠ E≤0 أو ε<1 بهذه المعاملات: نتيجة غير فيزيائية — راجع Eg والكتل الفعّالة وثابت العزل (ε النسبي لا يقل عن 1).":"⚠ E≤0 or ε<1 with these parameters: unphysical result — check Eg, effective masses and permittivity (relative ε cannot be below 1).";}
+else if(num("qdR")<1.5||ratio<0.35){qw.style.display="block";qw.textContent=lang==="ar"?"⚠ حصر قوي جداً / R صغير: معادلة Brus تبالغ عادة هنا وتضعف تقريبات الكتلة الفعّالة — تقدير تعليمي فقط.":"⚠ Very strong confinement / small R: Brus typically overestimates here and effective-mass approximations weaken — educational estimate only.";}
+else if(ratio>2){qw.style.display="block";qw.textContent=lang==="ar"?"ℹ R أكبر بكثير من aB: حصر ضعيف، الفجوة تقترب من قيمة المادة الكتلية.":"ℹ R is well above aB: weak confinement, the gap approaches the bulk value.";}
+else qw.style.display="none";
+// 2 MEMS beam
+const L=num("bmL")*1e-6,w=num("bmW")*1e-6,t=num("bmT")*1e-6,E=num("bmE")*1e9,rho=num("bmRho");
+const I=w*Math.pow(t,3)/12,k=3*E*I/Math.pow(L,3),mBeam=rho*L*w*t,meff=0.2427*mBeam+num("bmTip")*1e-9;
+const f0=Math.sqrt(k/meff)/(2*Math.PI),F=num("bmF")*1e-6,defl=F/k,stress=6*F*L/(w*t*t);
+const g=num("bmGap")*1e-6,A=L*w,Vpi=Math.sqrt(8*k*Math.pow(g,3)/(27*C.eps0*A)),V=num("bmV");
+const gapEff=g-defl;const Fe=gapEff>0?C.eps0*A*V*V/(2*gapEff*gapEff):NaN;
+s.mems={L_um:num("bmL"),w_um:num("bmW"),t_um:num("bmT"),E_GPa:num("bmE"),rho:num("bmRho"),tip_mass_ug:num("bmTip"),force_uN:num("bmF"),gap_um:num("bmGap"),voltage_V:V,k_N_per_m:k,f0_Hz:f0,deflection_um:defl*1e6,root_stress_MPa:stress/1e6,pullin_V:Vpi,electrostatic_force_uN:isFinite(Fe)?Fe*1e6:null,effective_mass_kg:meff};
+set("bmK",fmt(k));set("bmF0",fmt(f0/1000,2));set("bmDefl",fmt(defl*1e6,3));set("bmStress",fmt(stress/1e6,2));set("bmVpi",fmt(Vpi,2));set("bmFe",isFinite(Fe)?fmt(Fe*1e6,4):"—");set("bmMeff",fmt(meff));
+const bw=$("bmWarn");const msgs=[];
+if(defl>=g)msgs.push(lang==="ar"?"الانحراف الساكن بلغ الفجوة أو تجاوزها: القوة الكهروستاتيكية بصيغة الصفيحة المتوازية غير معرّفة هنا (تلامس/انهيار).":"Static deflection reaches/exceeds the gap: parallel-plate electrostatic force is undefined here (contact/pull-in).");
+else if(defl>g/3)msgs.push(lang==="ar"?"الانحراف تجاوز g/3: منطقة عدم استقرار الانهيار في نموذج الصفيحة المتوازية.":"Deflection exceeds g/3: pull-in instability region in the parallel-plate model.");
+if(gapEff>0&&gapEff<0.05*g)msgs.push(lang==="ar"?"قرب التلامس: Fe بصيغة الصفيحة المتوازية تنفجر عددياً وبلا معنى فيزيائي هنا.":"Near contact: parallel-plate Fe diverges numerically and is physically meaningless here.");
+if(V>=Vpi)msgs.push(lang==="ar"?"جهد التشغيل بلغ جهد الانهيار التقديري أو تجاوزه.":"Drive voltage reaches/exceeds the estimated pull-in voltage.");
+if(defl>0.1*L)msgs.push(lang==="ar"?"الانحراف كبير نسبة للطول: نظرية العارضة الخطية تضعف.":"Deflection is large vs length: linear beam theory weakens.");
+bw.style.display=msgs.length?"block":"none";bw.textContent=msgs.join(" ");
+// 3 Accelerometer
+const mA=num("acM")*1e-9,kA=num("acK"),omA=Math.sqrt(kA/mA),fA=omA/(2*Math.PI);
+const sens=mA*C.g0/kA,C0=C.eps0*(num("acA")*1e-6)/(num("acGap")*1e-6);
+const dC=2*C0*sens/(num("acGap")*1e-6);
+const noise=Math.sqrt(4*C.kB*num("acT")*omA/(mA*num("acQ")))/C.g0*1e6;
+s.accel={mass_ug:num("acM"),k_N_per_m:kA,Q:num("acQ"),T_K:num("acT"),area_mm2:num("acA"),gap_um:num("acGap"),f0_Hz:fA,sensitivity_um_per_g:sens*1e6,C0_fF:C0*1e15,dC_fF_per_g:dC*1e15,brownian_noise_ug_per_sqrtHz:noise};
+const acContact=sens>=num("acGap")*1e-6;if(acContact)s.accel.dC_fF_per_g=null;
+set("acF0",fmt(fA,1));set("acSens",fmt(sens*1e6,4));set("acC0",fmt(C0*1e15,1));set("acDC",acContact?"—":fmt(dC*1e15,2));set("acNoise",fmt(noise,3));
+const aw=$("acWarn");
+if(acContact){aw.style.display="block";aw.textContent=lang==="ar"?"⚠ إزاحة 1g بلغت الفجوة أو تجاوزتها: الكتلة تلامس القطب، فالحساسية السعوية الخطية غير معرّفة هنا.":"⚠ 1 g displacement reaches/exceeds the gap: the mass contacts the electrode, so linear capacitive sensitivity is undefined here.";}
+else if(sens>0.3*num("acGap")*1e-6){aw.style.display="block";aw.textContent=lang==="ar"?"⚠ إزاحة 1g كبيرة نسبة للفجوة: التقريب الخطي للإشارة الصغيرة يضعف.":"⚠ 1 g displacement is large vs the gap: the small-signal linear approximation weakens.";}else aw.style.display="none";
+// 4 Nanoparticle
+const d=num("npD")*1e-9,eta=num("npEta")*1e-3;
+const sv=6/num("npD"),ssa=6/(num("npRho")*d)/1000;
+const Dnp=C.kB*num("npT")/(3*Math.PI*eta*d);
+const vs=(num("npRho")-num("npRhoF"))*C.g0*d*d/(18*eta);
+const pe=Math.abs(vs)*d/Dnp,len1h=Math.sqrt(2*Dnp*3600)*1e6;
+s.nanoparticle={diameter_nm:num("npD"),rho:num("npRho"),eta_mPa_s:num("npEta"),T_K:num("npT"),rho_fluid:num("npRhoF"),surface_volume_per_nm:sv,ssa_m2_per_g:ssa,diffusivity_m2_s:Dnp,settling_velocity_m_s:vs,peclet:pe,diffusion_length_1h_um:len1h};
+const npRe=num("npRhoF")*Math.abs(vs)*d/eta;s.nanoparticle.reynolds=npRe;
+const nw=$("npWarn");const nmsgs=[];
+if(npRe>0.1)nmsgs.push(lang==="ar"?"رقم رينولدز للترسيب Re="+fmt(npRe,2)+" خارج نظام Stokes ‏(Re≪1): سرعة الترسيب غير موثوقة هنا.":"Settling Reynolds number Re="+fmt(npRe,2)+" is outside the Stokes regime (Re≪1): settling velocity is unreliable here.");
+if(num("npD")<1)nmsgs.push(lang==="ar"?"قطر دون 1 nm: افتراضات الكرة/الوسط المستمر تنهار تقريباً.":"Diameter below 1 nm: sphere/continuum assumptions essentially break down.");
+nw.style.display=nmsgs.length?"block":"none";nw.textContent=nmsgs.join(" ");
+set("npSV",fmt(sv,3));set("npSSA",fmt(ssa,2));set("npDiff",fmt(Dnp));set("npVs",fmt(vs));set("npPe",fmt(pe));set("npLen",fmt(len1h,1));
+// 5 Thin film
+const Dtf=num("tfD0")*Math.exp(-num("tfEa")*C.e/(C.kB*num("tfT")));
+const Ldiff=Math.sqrt(Dtf*num("tfTime"))*1e9;
+const Rs=num("tfRho")/(num("tfThick")*1e-9);
+const thickOut=num("tfRate")*num("tfDepTime");
+s.thinfilm={D0_m2_s:num("tfD0"),Ea_eV:num("tfEa"),T_K:num("tfT"),time_s:num("tfTime"),rho_ohm_m:num("tfRho"),thickness_nm:num("tfThick"),rate_nm_min:num("tfRate"),dep_time_min:num("tfDepTime"),diffusivity_m2_s:Dtf,diffusion_length_nm:Ldiff,sheet_resistance_ohm_sq:Rs,deposited_thickness_nm:thickOut};
+set("tfD",Dtf===0?"<1e-308":fmt(Dtf));set("tfL",Dtf===0?"≈0":fmt(Ldiff,2));set("tfRs",fmt(Rs,3));set("tfOut",fmt(thickOut,1));
+// 6 Tunneling
+const kappa=(Math.sqrt(2*C.me*C.e)/C.hbar/1e9)*Math.sqrt(num("tnPhi"));
+const trans=Math.exp(-2*kappa*num("tnD"));
+const ratio01=Math.exp(-2*kappa*0.1),decade=Math.LN10/(2*kappa);
+s.tunneling={barrier_eV:num("tnPhi"),gap_nm:num("tnD"),kappa_per_nm:kappa,transmission_approx:trans,current_ratio_plus_0p1nm:ratio01,decade_distance_nm:decade};
+set("tnKappa",fmt(kappa,2));set("tnT",trans===0?"<1e-308":fmt(trans));set("tnRatio",ratio01===0?"<1e-308":fmt(ratio01,4));set("tnDecade",fmt(decade,3));
+// 7 Hertz
+const aH=Math.cbrt(3*(num("hzF")*1e-9)*(num("hzR")*1e-9)/(4*num("hzEstar")*1e9));
+const pmax=3*(num("hzF")*1e-9)/(2*Math.PI*aH*aH);
+const kH=2*num("hzEstar")*1e9*aH,deltaH=aH*aH/(num("hzR")*1e-9)*1e9;
+s.hertz={tip_radius_nm:num("hzR"),reduced_modulus_GPa:num("hzEstar"),load_nN:num("hzF"),contact_radius_nm:aH*1e9,peak_pressure_GPa:pmax/1e9,contact_stiffness_N_m:kH,indentation_nm:deltaH};
+const hw=$("hzWarn");const aOverR=aH/(num("hzR")*1e-9);
+if(aOverR>0.3){hw.style.display="block";hw.textContent=lang==="ar"?"⚠ a/R="+fmt(aOverR,2)+" كبير: شرط التشوه الصغير لهيرتز منتهك، والنتائج تقدير خشن فقط.":"⚠ a/R="+fmt(aOverR,2)+" is large: the Hertz small-deformation condition is violated; results are a rough estimate only.";}
+else hw.style.display="none";
+set("hzA",fmt(aH*1e9,2));set("hzPmax",fmt(pmax/1e9,3));set("hzK",fmt(kH,1));set("hzDelta",fmt(deltaH,3));
+// KPIs
+set("k1",fmt(qd.E,3));set("k2",fmt(qd.lambda,0));set("k3",fmt(qd.aB,2));set("k4",fmt(k,3));set("k5",fmt(f0/1000,2));set("k6",fmt(Vpi,2));
+set("k7",fmt(sens*1e6,4));set("k8",fmt(noise,2));set("k9",fmt(sv,3));set("k10",fmt(ssa,1));set("k11",fmt(Dnp));set("k12",fmt(pe));
+set("k13",Dtf===0?"≈0":fmt(Ldiff,1));set("k14",fmt(Rs,3));set("k15",fmt(kappa,2));set("k16",trans===0?"<1e-308":fmt(trans));set("k17",fmt(aH*1e9,2));set("k18",fmt(pmax/1e9,2));
+if(csvStats)s.csv=csvStats;
+const nonfinite=[];const walkNF=(pre,o)=>{for(const kk in o){const vv=o[kk];if(vv&&typeof vv==="object")walkNF(pre+kk+".",vv);else if(typeof vv==="number"&&!isFinite(vv))nonfinite.push(pre+kk);}};
+walkNF("",s);
+if(nonfinite.length){s.nonfinite=nonfinite;$("globalWarn").textContent=(lang==="ar"?"⚠ نتائج غير منتهية (فيض عددي) عند هذه المدخلات المتطرفة: ":"⚠ Non-finite results (numeric overflow) at these extreme inputs: ")+nonfinite.join(", ")+(lang==="ar"?" — تُعرض «—» ويُحظر التصدير.":" — shown as — and export is blocked.");}
+state=s;
+drawDash();drawBeam();
+}
+function setupCanvas(cv){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,1.5);const W=Math.max(280,r.width),H=cv.clientHeight||260;const pw=Math.round(W*dpr),ph=Math.round(H*dpr);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;}const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return{ctx,W,H};}
+function axes(ctx,W,H,xlab,ylab){ctx.strokeStyle="rgba(125,211,252,.45)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(52,14);ctx.lineTo(52,H-36);ctx.lineTo(W-14,H-36);ctx.stroke();ctx.fillStyle="#a9bedd";ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText(xlab,W/2,H-10);ctx.save();ctx.translate(15,H/2);ctx.rotate(-Math.PI/2);ctx.fillText(ylab,0,0);ctx.restore();}
+function drawDash(){const cv=$("dashChart");if(!cv||!state.qd)return;const{ctx,W,H}=setupCanvas(cv);ctx.clearRect(0,0,W,H);
+axes(ctx,W,H,lang==="ar"?"نصف القطر R (nm)":"Radius R (nm)","E(R) (eV)");
+const Eg=num("qdEg"),rMin=Math.min(0.8,num("qdR")*0.7),rMax=Math.max(12,num("qdR")*1.15);let eMax=Eg;const pts=[];
+for(let i=0;i<=90;i++){const R=rMin+(rMax-rMin)*i/90;const E=brus(Eg,num("qdMe"),num("qdMh"),num("qdEps"),R).E;pts.push([R,E]);if(E>eMax)eMax=E;}
+let eMin=Math.min(Eg*0.92,pts[pts.length-1][1]);pts.forEach(pt=>{if(isFinite(pt[1])){if(pt[1]<eMin)eMin=pt[1];if(pt[1]>eMax)eMax=pt[1];}});
+const ePad=(eMax-eMin)*0.06||0.1;eMin-=ePad;eMax+=ePad;
+const X=R=>52+(W-72)*(R-rMin)/(rMax-rMin),Y=E=>14+(H-50)*(1-(E-eMin)/(eMax-eMin));
+ctx.strokeStyle="rgba(52,211,153,.5)";ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(52,Y(Eg));ctx.lineTo(W-14,Y(Eg));ctx.stroke();ctx.setLineDash([]);
+ctx.fillStyle="#34d399";ctx.textAlign="left";ctx.fillText("Eg = "+fmt(Eg,2)+" eV",56,Y(Eg)-5);
+const grad=ctx.createLinearGradient(52,0,W-14,0);grad.addColorStop(0,"#a78bfa");grad.addColorStop(.5,"#7dd3fc");grad.addColorStop(1,"#34d399");
+ctx.strokeStyle=grad;ctx.lineWidth=2.6;ctx.beginPath();pts.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+const Rc=num("qdR"),Ec=brus(Eg,num("qdMe"),num("qdMh"),num("qdEps"),Rc).E;
+ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(X(Rc),Y(Ec),6,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke();
+ctx.fillStyle="#eef6ff";ctx.textAlign="left";ctx.font="bold 12px system-ui";
+ctx.fillText("R="+fmt(num("qdR"),2)+" nm · E="+fmt(state.qd.E_eV,3)+" eV · λ="+fmt(state.qd.lambda_nm,0)+" nm",Math.max(56,Math.min(X(Rc)+10,W-230)),Math.max(Y(Ec)-12,24));}
+function drawBeam(){const cv=$("bmChart");if(!cv||!state.mems)return;const{ctx,W,H}=setupCanvas(cv);ctx.clearRect(0,0,W,H);
+axes(ctx,W,H,lang==="ar"?"على طول العارضة x/L":"Along beam x/L",lang==="ar"?"انحراف (µm)":"Deflection (µm)");
+const defl=state.mems.deflection_um,ymax=Math.max(defl*1.25,0.1);
+const X=u=>52+(W-72)*u,Y=v=>14+(H-50)*(1-v/ymax);
+ctx.fillStyle="rgba(167,139,250,.85)";ctx.fillRect(44,Y(0)-70,8,70);
+ctx.strokeStyle="#7dd3fc";ctx.lineWidth=4;ctx.beginPath();
+for(let i=0;i<=60;i++){const u=i/60;const shape=defl*(3*u*u-u*u*u)/2;const x=X(u),y=Y(shape);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+ctx.stroke();
+ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(X(1),Y(defl),6,0,7);ctx.fill();
+ctx.fillStyle="#eef6ff";ctx.font="bold 12px system-ui";ctx.textAlign="right";
+ctx.fillText("δ = "+fmt(defl,3)+" µm · k = "+fmt(state.mems.k_N_per_m,3)+" N/m · f₀ = "+fmt(state.mems.f0_Hz/1000,2)+" kHz",W-18,26);}
+// ---- Strict CSV ----
+const NUM_RE=/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/;
+function parseCSV(text){
+const raw=text.replace(/^\uFEFF/,"");
+const lines=raw.split(/\r\n|\r|\n/);
+let start=0;while(start<lines.length&&lines[start].trim()==="")start++;
+if(start>=lines.length)throw new Error(lang==="ar"?"الملف فارغ: لا عنوان ولا بيانات.":"Empty input: no header or data.");
+const header=lines[start].trim();
+if(header!=="diameter_nm")throw new Error((lang==="ar"?"عنوان خاطئ: المطلوب بالضبط diameter_nm في السطر ":"Wrong header: exactly diameter_nm is required on line ")+(start+1)+(lang==="ar"?"، وُجد: ":"; found: ")+JSON.stringify(header));
+const vals=[];
+for(let i=start+1;i<lines.length;i++){
+const line=lines[i];if(line.trim()==="")continue;
+const cell=line.trim();
+if(cell.includes(",")||cell.includes(";")||cell.includes("\t"))throw new Error((lang==="ar"?"السطر ":"Line ")+(i+1)+(lang==="ar"?" يحتوي أكثر من عمود واحد — مرفوض بلا تطبيع: ":" contains more than one column — rejected without normalization: ")+JSON.stringify(line));
+if(!NUM_RE.test(cell))throw new Error((lang==="ar"?"السطر ":"Line ")+(i+1)+(lang==="ar"?" قيمة غير رقمية عشرية صالحة — مرفوضة: ":" is not a valid decimal number — rejected: ")+JSON.stringify(cell));
+const v=Number(cell);
+if(!isFinite(v))throw new Error((lang==="ar"?"السطر ":"Line ")+(i+1)+(lang==="ar"?" قيمة غير منتهية (فيض) — مرفوضة: ":" is non-finite (overflow) — rejected: ")+JSON.stringify(cell));
+if(v===0&&/[1-9]/.test(cell))throw new Error((lang==="ar"?"السطر ":"Line ")+(i+1)+(lang==="ar"?" قيمة تنهار لصفر (underflow مثل 1e-999) — مرفوضة بلا تطبيع: ":" underflows to zero (e.g. 1e-999) — rejected without normalization: ")+JSON.stringify(cell));
+if(v<=0)throw new Error((lang==="ar"?"السطر ":"Line ")+(i+1)+(lang==="ar"?" قطر يجب أن يكون موجباً (>0) — مرفوض: ":" diameter must be positive (>0) — rejected: ")+JSON.stringify(cell));
+vals.push(v);}
+if(vals.length>100000)throw new Error(lang==="ar"?"صفوف كثيرة جداً (الحد 100000 صف) — قسّم الملف.":"Too many rows (limit 100,000) — split the file.");
+if(vals.length<2)throw new Error(lang==="ar"?"يلزم صفّا بيانات على الأقل لحساب الانحراف المعياري والإحصاء.":"At least two data rows are required for standard deviation and statistics.");
+return vals;}
+function percentile(sorted,p){const idx=(sorted.length-1)*p;const lo=Math.floor(idx),hi=Math.ceil(idx);if(lo===hi)return sorted[lo];return sorted[lo]+(sorted[hi]-sorted[lo])*(idx-lo);}
+function analyzeCSV(synthetic){
+const st=$("csvStatus");
+try{const vals=parseCSV($("csvText").value);
+const sorted=[...vals].sort((a,b)=>a-b);const n=vals.length;
+const scale=sorted[n-1];const scaled=vals.map(v=>v/scale);
+const meanS=scaled.reduce((a,b)=>a+b,0)/n;const mean=meanS*scale;
+const varS=scaled.reduce((a,b)=>a+(b-meanS)*(b-meanS),0)/(n-1);const std=Math.sqrt(varS)*scale;
+csvStats={synthetic:!!synthetic,n,mean_nm:mean,median_nm:percentile(sorted,.5),std_nm:std,D10_nm:percentile(sorted,.1),D50_nm:percentile(sorted,.5),D90_nm:percentile(sorted,.9),CV_percent:std/mean*100,min_nm:sorted[0],max_nm:sorted[n-1]};
+csvSynthetic=!!synthetic;csvSorted=sorted;csvSnapshot=$("csvText").value;csvError=false;csvEdited=false;
+set("csN",String(n));set("csMean",fmt(mean,2));set("csMedian",fmt(csvStats.median_nm,2));set("csStd",fmt(std,2));
+set("csD10",fmt(csvStats.D10_nm,2));set("csD90",fmt(csvStats.D90_nm,2));set("csCV",fmt(csvStats.CV_percent,1));
+set("csMinMax",fmt(sorted[0],1)+" / "+fmt(sorted[n-1],1));
+st.innerHTML="";const ok=document.createElement("div");ok.className="ok";
+ok.textContent=(synthetic?(lang==="ar"?"✓ عيّنة اصطناعية موسومة (ليست قياساً حقيقياً) — حُلّلت ":"✓ Labelled synthetic sample (not a real measurement) — analyzed "):(lang==="ar"?"✓ حُلّلت بياناتك: ":"✓ Your data analyzed: "))+n+(lang==="ar"?" جسيماً.":" particles.");
+st.appendChild(ok);
+drawHist(sorted);compute();
+logEvent("حُلّل CSV أحجام: n="+n+"، متوسط "+fmt(mean,1)+" nm"+(synthetic?" (عيّنة اصطناعية موسومة)":""),"Size CSV analyzed: n="+n+", mean "+fmt(mean,1)+" nm"+(synthetic?" (labelled synthetic sample)":""));
+}catch(err){csvStats=null;csvSynthetic=false;csvSorted=null;csvSnapshot=$("csvText").value;csvError=true;
+["csN","csMean","csMedian","csStd","csD10","csD90","csCV","csMinMax"].forEach(id=>set(id,"—"));
+st.innerHTML="";const e=document.createElement("div");e.className="err";e.textContent="✕ "+err.message;st.appendChild(e);
+const cv=$("histChart");const{ctx,W,H}=setupCanvas(cv);ctx.clearRect(0,0,W,H);
+logEvent("رُفض CSV: "+err.message,"CSV rejected: "+err.message);compute();}}
+function drawHist(sorted){const cv=$("histChart");const{ctx,W,H}=setupCanvas(cv);ctx.clearRect(0,0,W,H);
+axes(ctx,W,H,lang==="ar"?"قطر الجسيم (nm)":"Particle diameter (nm)",lang==="ar"?"عدد":"Count");
+let mn=sorted[0],mx=sorted[sorted.length-1];if(mx===mn){mn=mn*0.9;mx=mx*1.1;}
+const bins=Math.min(12,Math.max(5,Math.ceil(Math.sqrt(sorted.length))));
+const width=(mx-mn)/bins||1;const counts=new Array(bins).fill(0);
+sorted.forEach(v=>{let b=Math.floor((v-mn)/width);if(b>=bins)b=bins-1;counts[b]++;});
+const cmax=Math.max(...counts);const bw=(W-72)/bins;
+counts.forEach((cn,i)=>{const bh=(H-60)*cn/cmax;const x=52+i*bw+2,y=H-36-bh;
+const grad=ctx.createLinearGradient(0,y,0,H-36);grad.addColorStop(0,"#34d399");grad.addColorStop(1,"rgba(125,211,252,.35)");
+ctx.fillStyle=grad;ctx.fillRect(x,y,bw-4,bh);
+ctx.fillStyle="#eef6ff";ctx.font="11px system-ui";ctx.textAlign="center";ctx.fillText(String(cn),x+(bw-4)/2,y-4);
+ctx.fillStyle="#a9bedd";if(bins<=8||i%2===0)ctx.fillText(fmt(mn+i*width,width<1?2:(width<10?1:0)),x+(bw-4)/2,H-22);});
+ctx.fillStyle="#eef6ff";ctx.font="bold 12px system-ui";ctx.textAlign="left";
+const cap=(csvSynthetic?(lang==="ar"?"اصطناعية موسومة · ":"Synthetic · "):"")+"n="+sorted.length+" · mean="+fmt(csvStats.mean_nm,1)+" · D50="+fmt(csvStats.D50_nm,1)+" nm";
+let fs=11;ctx.font="bold "+fs+"px system-ui";
+while(ctx.measureText&&ctx.measureText(cap).width>W-66&&fs>7){fs-=0.5;ctx.font="bold "+fs+"px system-ui";}
+ctx.fillText(cap,56,24);}
+const SYNTHETIC=[8.2,9.5,10.1,11.3,12.0,12.7,13.4,14.1,14.8,15.2,15.9,16.5,17.1,17.8,18.3,19.0,19.6,20.4,21.2,22.0,22.9,23.8,24.7,25.9,27.3,29.1,31.4,34.0,38.2,44.5];
+function loadSample(){$("csvText").value="diameter_nm\n"+SYNTHETIC.join("\n");analyzeCSV(true);
+document.getElementById("csv").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}
+// ---- Export ----
+function flatState(){const rows=[];const walk=(prefix,obj)=>{for(const k in obj){const v=obj[k];if(v&&typeof v==="object"&&!Array.isArray(v))walk(prefix+k+".",v);else rows.push([prefix+k,v]);}};
+walk("",state);return rows;}
+function sanitizeCSV(v){if(typeof v==="number")return isFinite(v)?String(v):"";let s=String(v);if(/^\s*[=+\-@\t\r]/.test(s))s="'"+s;if(/[",\n\r]/.test(s))s='"'+s.replace(/"/g,'""')+'"';return s;}
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);}
+function exportCSV(){compute();if(state.invalid||state.nonfinite){$("expStatus").textContent=lang==="ar"?"⚠ أصلح المدخلات غير الصالحة/النتائج غير المنتهية قبل التصدير.":"⚠ Fix invalid inputs / non-finite results before exporting.";return;}
+const lines=["key,value"];flatState().forEach(([k,v])=>lines.push(sanitizeCSV(k)+","+sanitizeCSV(v===null?"":v)));
+lines.push(sanitizeCSV("lab")+","+sanitizeCSV("LAB 46 Nanotechnology & MEMS Engineering Lab"));
+lines.push(sanitizeCSV("developer")+","+sanitizeCSV("Developer Mortada / المطور مرتضى"));
+lines.push(sanitizeCSV("exported_at")+","+sanitizeCSV(new Date().toISOString()));
+lines.push(sanitizeCSV("note")+","+sanitizeCSV("Educational simplified labelled models; preset material parameters approximate; csv.synthetic=true means labelled synthetic sample, not a measurement."));
+download("lab-nanotech-mems-results.csv","\uFEFF"+lines.join("\n"),"text/csv;charset=utf-8");
+$("expStatus").textContent=lang==="ar"?"✓ نُزّل CSV بالنتائج الحالية.":"✓ CSV of current results downloaded.";
+logEvent("صُدّرت النتائج CSV","Results exported as CSV");}
+function exportJSON(){compute();if(state.invalid||state.nonfinite){$("expStatus").textContent=lang==="ar"?"⚠ أصلح المدخلات غير الصالحة/النتائج غير المنتهية قبل التصدير.":"⚠ Fix invalid inputs / non-finite results before exporting.";return;}
+const payload={lab:"LAB 46 — Nanotechnology & MEMS Engineering Lab",developer:"Developer Mortada / المطور مرتضى",exported_at:new Date().toISOString(),note:"Educational simplified labelled models; preset material parameters approximate; synthetic CSV sample flagged in csv.synthetic when present.",results:state};
+download("lab-nanotech-mems-results.json",JSON.stringify(payload,null,2),"application/json");
+$("expStatus").textContent=lang==="ar"?"✓ نُزّل JSON بالنتائج الحالية.":"✓ JSON of current results downloaded.";
+logEvent("صُدّرت النتائج JSON","Results exported as JSON");}
+// ---- i18n ----
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-ar]").forEach(el=>{el.textContent=lang==="ar"?el.dataset.ar:el.dataset.en;});
+$("langBtn").textContent=lang==="ar"?"English":"العربية";
+$("sabInput").placeholder=lang==="ar"?"اسأل صابونة AI…":"Ask Sabouna AI…";
+$("sabInput").setAttribute("aria-label",lang==="ar"?"اسأل صابونة AI":"Ask Sabouna AI");
+$("sabTitle").textContent=lang==="ar"?"صابونة AI":"Sabouna AI";
+$("sabPanel").setAttribute("aria-label",lang==="ar"?"صابونة AI":"Sabouna AI");
+$("sabClose").setAttribute("aria-label",lang==="ar"?"إغلاق":"Close");
+document.title=lang==="ar"?"LAB 46 — مختبر هندسة تقنية النانو والأنظمة الكهروميكانيكية الدقيقة | Nanotechnology & MEMS Engineering Lab":"LAB 46 — Nanotechnology & MEMS Engineering Lab | مختبر هندسة تقنية النانو والأنظمة الكهروميكانيكية الدقيقة";
+renderChips();renderLog();compute();
+if(csvStats&&csvSorted){drawHist(csvSorted);
+const st=$("csvStatus");st.innerHTML="";const ok=document.createElement("div");ok.className="ok";
+ok.textContent=(csvSynthetic?(lang==="ar"?"✓ عيّنة اصطناعية موسومة (ليست قياساً حقيقياً) — حُلّلت ":"✓ Labelled synthetic sample (not a real measurement) — analyzed "):(lang==="ar"?"✓ حُلّلت بياناتك: ":"✓ Your data analyzed: "))+csvStats.n+(lang==="ar"?" جسيماً.":" particles.");
+st.appendChild(ok);}
+else if(csvEdited){const st=$("csvStatus");st.innerHTML="";const d=document.createElement("div");d.className="err";
+d.textContent=lang==="ar"?"⚠ عُدّل النص بعد التحليل — أُلغي الإحصاء السابق، اضغط «حلّل CSV» من جديد.":"⚠ Text edited after analysis — previous statistics invalidated; press Analyze CSV again.";
+st.appendChild(d);}
+else if(csvError&&csvSnapshot===$("csvText").value){analyzeCSV(false);}
+if(reduced)drawHero(0);}
+// ---- Hero animation v2 (single rAF, DPR capped, pauses hidden, reduced-motion static) ----
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hero=$("heroScene");const particles=[];
+for(let i=0;i<70;i++)particles.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,s:.0004+Math.random()*.0012,ph:Math.random()*7,hue:[52,125,167][i%3]});
+function drawHero(t){const r=hero.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,1.5);
+const W=Math.max(280,r.width),H=hero.clientHeight||300;
+const pw=Math.round(W*dpr),ph=Math.round(H*dpr);if(hero.width!==pw||hero.height!==ph){hero.width=pw;hero.height=ph;}
+const ctx=hero.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+const cx=W*0.30,cy=H*0.52,scale=Math.min(W,H)/7.2;
+// crystal lattice (rotating projection)
+const ang=reduced?0.6:t*0.00035,cosA=Math.cos(ang),sinA=Math.sin(ang);
+const nodes=[];
+for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k2=-1;k2<=1;k2++){
+const x=i,y=j,z=k2;const xr=x*cosA-z*sinA,zr=x*sinA+z*cosA;
+nodes.push({x:cx+xr*scale,y:cy+y*scale*0.82+zr*scale*0.18,z:zr,i,j,k:k2});}
+ctx.lineWidth=1;
+nodes.forEach(a=>nodes.forEach(b=>{const dist=Math.abs(a.i-b.i)+Math.abs(a.j-b.j)+Math.abs(a.k-b.k);
+if(dist===1){ctx.strokeStyle="rgba(125,211,252,"+(0.16+0.10*(a.z+1)/2)+")";ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}));
+nodes.slice().sort((a,b)=>a.z-b.z).forEach((n,idx)=>{const rad=5+3.2*(n.z+1)/2+Math.sin(t*0.003+idx)*0.7;
+const g=ctx.createRadialGradient(n.x-rad*.35,n.y-rad*.35,1,n.x,n.y,rad);
+const col=idx%3===0?"52,211,153":(idx%3===1?"125,211,252":"167,139,250");
+g.addColorStop(0,"rgba(255,255,255,.95)");g.addColorStop(.45,"rgba("+col+",.9)");g.addColorStop(1,"rgba("+col+",.15)");
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(n.x,n.y,rad,0,7);ctx.fill();});
+// MEMS cantilever vibrating (right side)
+const bx=W*0.60,by=H*0.30,bl=W*0.34;
+ctx.fillStyle="rgba(167,139,250,.9)";ctx.fillRect(bx-10,by-46,12,120);
+const vib=reduced?10:Math.sin(t*0.006)*16;
+for(let layer=0;layer<3;layer++){ctx.strokeStyle=["rgba(52,211,153,.35)","rgba(125,211,252,.55)","#7dd3fc"][layer];ctx.lineWidth=layer===2?6:3;
+ctx.beginPath();for(let i=0;i<=40;i++){const u=i/40;const shape=(3*u*u-u*u*u)/2;const x=bx+bl*u,y=by+vib*shape*(layer===2?1:0.72);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
+ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(bx+bl,by+vib,8,0,7);ctx.fill();
+ctx.strokeStyle="rgba(251,191,36,.65)";ctx.lineWidth=2;ctx.setLineDash([6,6]);
+ctx.beginPath();ctx.moveTo(bx,by+58);ctx.lineTo(bx+bl,by+58);ctx.stroke();ctx.setLineDash([]);
+ctx.fillStyle="#a9bedd";ctx.font="bold 12px system-ui";ctx.textAlign="center";
+ctx.fillText("MEMS cantilever · f₀",bx+bl/2,by+78);
+ctx.fillText(lang==="ar"?"شبكة بلورية / نقطة كمومية":"Crystal lattice / quantum dot",cx,cy+scale*1.85);
+// drifting nanoparticles
+particles.forEach(p=>{if(!reduced){p.y-=p.s;if(p.y<-0.02){p.y=1.02;p.x=Math.random();}}
+const x=p.x*W+Math.sin(t*0.001+p.ph)*8,y=p.y*H;
+ctx.fillStyle="hsla("+p.hue+",90%,72%,.75)";ctx.beginPath();ctx.arc(x,y,p.r,0,7);ctx.fill();});}
+let rafId=null,heroVisible=true;
+function loop(t){rafId=null;if(reduced||document.hidden||!heroVisible)return;drawHero(t||0);rafId=requestAnimationFrame(loop);}
+function kickHero(){if(!reduced&&rafId===null&&!document.hidden&&heroVisible)rafId=requestAnimationFrame(loop);}
+if("IntersectionObserver" in window){new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;if(heroVisible)kickHero();},{threshold:0.02}).observe(hero);}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(rafId)cancelAnimationFrame(rafId);rafId=null;}
+else kickHero();});
+let resizeT=null;window.addEventListener("resize",()=>{clearTimeout(resizeT);resizeT=setTimeout(()=>{compute();if(csvSorted)drawHist(csvSorted);drawHero(reduced?0:performance.now());},120);});
+// scroll progress + glow
+window.addEventListener("scroll",()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;
+$("mzScroll").style.width=(max>0?(h.scrollTop/max*100):0)+"%";},{passive:true});
+let ptrPending=null;
+document.addEventListener("pointermove",e=>{ptrPending={x:e.clientX,y:e.clientY};
+if(ptrPending&&!document._ptrRaf){document._ptrRaf=requestAnimationFrame(()=>{document._ptrRaf=null;const pt=ptrPending;ptrPending=null;if(!pt)return;
+const gl=$("mzGlow");gl.style.transform="translate("+(pt.x-170)+"px,"+(pt.y-170)+"px)";
+const b=$("sabBtn").getBoundingClientRect();const dx=pt.x-(b.left+b.width/2),dy=pt.y-(b.top+b.height/2);
+const m=Math.max(1,Math.hypot(dx,dy));$("sabBtn").style.setProperty("--px",(dx/m*2.2)+"px");$("sabBtn").style.setProperty("--py",(dy/m*2.2)+"px");});}},{passive:true});
+// ---- Sabouna AI ----
+const sabHistory=[];
+function sabAdd(text,who){const box=$("sabMsgs");const d=document.createElement("div");d.className="msg "+who;d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;}
+const CHIPS=[["ما هذا المختبر؟","What is this lab?"],["اشرح مؤشرات لوحة التحكم","Explain the dashboard indicators"],["ما نتائج النقطة الكمومية الحالية؟","What are the current quantum-dot results?"],["ما نتائج عارضة MEMS الحالية؟","What are the current MEMS cantilever results?"],["كيف أستورد CSV أحجام الجسيمات؟","How do I import a particle-size CSV?"],["ما حدود هذه النماذج؟","What are these models' limits?"]];
+function renderChips(){const c=$("sabChips");c.innerHTML="";CHIPS.forEach(pair=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=lang==="ar"?pair[0]:pair[1];b.addEventListener("click",()=>sabAsk(b.textContent));c.appendChild(b);});}
+function liveSummary(){if(!state.qd)return lang==="ar"?"المدخلات الحالية غير صالحة — أصلح القيم المميزة أولاً.":"Current inputs are invalid — fix the flagged values first.";
+return (lang==="ar"?"حالياً: فجوة النقطة الكمومية ":"Right now: quantum-dot gap ")+fmt(state.qd.E_eV,3)+" eV (λ="+fmt(state.qd.lambda_nm,0)+" nm), "+
+(lang==="ar"?"جساءة العارضة ":"cantilever stiffness ")+fmt(state.mems.k_N_per_m,3)+" N/m, f₀="+fmt(state.mems.f0_Hz/1000,2)+" kHz, "+
+"V_pull-in="+fmt(state.mems.pullin_V,2)+" V, Rs="+fmt(state.thinfilm.sheet_resistance_ohm_sq,3)+" Ω/sq, SSA="+fmt(state.nanoparticle.ssa_m2_per_g,1)+" m²/g, p_max="+fmt(state.hertz.peak_pressure_GPa,2)+" GPa, "+
+(lang==="ar"?"حساسية التسارع ":"accelerometer sensitivity ")+fmt(state.accel.sensitivity_um_per_g,4)+" µm/g, "+
+(lang==="ar"?"ضوضاء براونية ":"Brownian noise ")+fmt(state.accel.brownian_noise_ug_per_sqrtHz,2)+" µg/√Hz, κ="+fmt(state.tunneling.kappa_per_nm,2)+" nm⁻¹"+
+(csvStats?(", CSV: n="+csvStats.n+", mean="+fmt(csvStats.mean_nm,1)+" nm"+(csvSynthetic?(lang==="ar"?" (عيّنة اصطناعية موسومة)":" (labelled synthetic sample)"):"")):"")+".";}
+const DANGER=/((تصنيع|صناعة|أصنع|اصنع|تحضير|أحضّر|احضّر|تخليق|إنتاج|انتاج|بروتوكول|وصفة|خطوات|طريقة).{0,40}(نانو|جسيمات|النقاط الكمومية|نقاط كمومية|النقطة الكمومية|نقطة كمومية|بلورات|كادميوم|cdse|عارضة mems))|((نانو|جسيمات|نقاط كمومية|cdse).{0,40}(تصنيع|تحضير|إنتاج|بروتوكول|وصفة))|\b(synthesis|synthesize|synthesise|fabricate|fabrication|produc\w*|protocol|recipe|make|making|prepare|preparation)\b.{0,50}\b(nanoparticles?|quantum dots?|nanocrystals?|cdse|nanomaterials?)\b|\b(nanoparticles?|quantum dots?|nanocrystals?|cdse)\b.{0,50}\b(synthesis|protocol|recipe|fabrication|produc\w*)\b/i;
+function localAnswer(q){
+const s=q.toLowerCase();
+if(DANGER.test(q))return lang==="ar"?"ما أقدّم تعليمات تصنيع/تحضير مواد نانوية. سلامة نانو تعليمية عامة فقط: تعامل مع المساحيق النانوية كمخاطر استنشاق محتملة، اشتغل بتهوية/شفط مناسب ومعدات وقاية حسب تقييم مخاطر مختبرك وصحائف SDS، وتجنّب توليد غبار، وتخلّص من النفايات حسب قواعد مؤسستك. هذا المختبر للحساب التعليمي فقط.":"I don't provide nanoparticle/quantum-dot fabrication or synthesis instructions. General educational nano-safety only: treat nanopowders as a potential inhalation hazard, work with suitable ventilation/extraction and PPE per your lab risk assessment and SDS, avoid generating dust, and dispose of waste per your institution's rules. This lab is for educational calculation only.";
+const has=(...ws)=>ws.some(w=>s.includes(w));
+if(has("ما هذا المختبر","شنو هذا المختبر","what is this lab","about this lab","lab 46","مختبر 46","هذا المختبر"))
+return (lang==="ar"?"هذا LAB 46 من MURTAZA ENGINEERING & TECHNOLOGY LABS للمطور مرتضى: مختبر جامعي تفاعلي ثنائي اللغة يحسب حياً حصر النقطة الكمومية (Brus)، عارضة MEMS والانهيار، مقياس تسارع وضوضاء براونية، جسيمات نانوية، أغشية رقيقة، نفقاً كمومياً، تلامس هيرتز، وإحصاء أحجام CSV صارم. ":"This is LAB 46 of MURTAZA ENGINEERING & TECHNOLOGY LABS by Developer Mortada: a bilingual interactive university lab computing live quantum-dot confinement (Brus), MEMS cantilever and pull-in, accelerometer and Brownian noise, nanoparticles, thin films, quantum tunneling, Hertz contact, and strict size-CSV statistics. ")+liveSummary();
+if(has("لوحة التحكم","مؤشرات","dashboard","indicators","kpi"))
+return (lang==="ar"?"لوحة التحكم 18 مؤشراً محسوباً فعلياً من مدخلات الأقسام: فجوة/λ/aB للنقطة الكمومية، k وf₀ وV_pull-in للعارضة، حساسية وضوضاء مقياس التسارع، سطح وانتشار وبيكليه للجسيم، طول انتشار ومقاومة صفيحة للغشاء، κ ونفاذية النفق، ونصف قطر وضغط هيرتز. المنحنى فجوة Brus مقابل R. ":"The dashboard holds 18 indicators actually computed from the section inputs: dot gap/λ/aB, beam k, f₀ and V_pull-in, accelerometer sensitivity and noise, particle surface/diffusion/Péclet, film diffusion length and sheet resistance, tunneling κ and transmission, and Hertz radius/pressure. The curve is Brus gap vs R. ")+liveSummary();
+if(has("نقطة كمومية","النقطة الكمومية","نقاط كمومية","النقاط الكمومية","quantum dot","quantum-dot","brus","حصر كمومي","الحصر الكمومي","طول موجة الانبعاث","emission wavelength"))
+return (lang==="ar"?"قسم ١ يطبق معادلة Brus بمعاملات مادة تقريبية موسومة قابلة للتعديل. ":"Section 1 applies the Brus equation with labelled approximate, editable material parameters. ")+liveSummary()+(lang==="ar"?" عند R صغير جداً يبالغ Brus عادة — تقدير تعليمي لا طيف مقاس.":" At very small R, Brus usually overestimates — an educational estimate, not a measured spectrum.");
+if(has("عارضة","cantilever","pull-in","انهيار","رنين","resonance"))
+return (lang==="ar"?"قسم ٢: عارضة أويلر–برنولي خطية، كتلة فعّالة 0.2427 للنمط الأول، وانهيار بصفيحة متوازية موسومة تهمل الحواف. ":"Section 2: linear Euler–Bernoulli beam, 0.2427 first-mode effective mass, and labelled parallel-plate pull-in neglecting fringing. ")+liveSummary();
+if(has("مقياس تسارع","مقياس التسارع","accelerometer","براونية","brownian","ضوضاء براونية","noise floor"))
+return (lang==="ar"?"قسم ٣ نموذج كتلة–نابض مبسّط موسوم: حساسية إزاحة وسعوية تفاضلية تقريبية وضوضاء براونية حرارية-ميكانيكية فقط، بلا ضوضاء إلكترونيات القراءة. ":"Section 3 is a labelled simplified mass–spring model: displacement and approximate differential capacitive sensitivity plus thermomechanical Brownian noise only, without readout-electronics noise. ")+liveSummary();
+if(!s.includes("csv")&&!s.includes("أستورد")&&!s.includes("استورد")&&!s.includes("أحجام")&&has("جسيمات نانوية","الجسيمات","nanoparticle","ترسيب","settling","انتشار الجسيم","stokes","بيكليه","péclet","peclet"))
+return (lang==="ar"?"قسم ٤: S/V ومساحة نوعية لكرات، انتشار Stokes–Einstein، ترسيب Stokes وبيكليه — بافتراض وسط مستمر ولا انزلاق، فيضعف عند أحجام صغيرة جداً/تجمّع. ":"Section 4: sphere S/V and specific surface, Stokes–Einstein diffusion, Stokes settling and Péclet — assuming continuum/no-slip, weakening at very small sizes/aggregation. ")+liveSummary();
+if(has("غشاء","أغشية","thin film","مقاومة صفيحة","sheet resistance","أرينيوس","arrhenius"))
+return (lang==="ar"?"قسم ٥: انتشارية أرينيوس وطول √(Dt) كمقياس مرتبة مقدار، ومقاومة صفيحة Rs=ρ/t بغشاء منتظم (تشتت السطح بالأغشية فائقة الرقة غير مشمول)، وسماكة ترسيب من معدل×زمن. ":"Section 5: Arrhenius diffusivity and √(Dt) as an order-of-magnitude scale, sheet resistance Rs=ρ/t for a uniform film (ultrathin-film surface scattering not included), and deposited thickness from rate×time. ")+liveSummary();
+if(has("نفق","tunnel","stm","kappa","κ"))
+return (lang==="ar"?"قسم ٦: حاجز مستطيل موسوم، κ=√(2mₑφ)/ħ ونفاذية exp(−2κd) نسبية مرتبة مقدار — ليست تيار STM مطلقاً. ":"Section 6: labelled rectangular barrier, κ=√(2mₑφ)/ħ and relative order-of-magnitude transmission exp(−2κd) — not an absolute STM current. ")+liveSummary();
+if(has("هيرتز","hertz","afm","تلامس هيرتز","hertz contact","انغراس","oliver"))
+return (lang==="ar"?"قسم ٧: هيرتز مرن مبسّط موسوم (نصف قطر/ضغط/جساءة تلامس) — ليس بديل Oliver–Pharr الكامل، والالتصاق مهمل. ":"Section 7: labelled simplified elastic Hertz (contact radius/pressure/stiffness) — not a substitute for full Oliver–Pharr, adhesion neglected. ")+liveSummary();
+if(has("csv","استورد","استيراد","أستورد","import","أحجام الجسيمات","particle sizes","particle-size","diameter_nm"))
+return lang==="ar"?"قسم ٨: الصق CSV بعمود واحد عنوانه بالضبط diameter_nm ثم «حلّل CSV»، أو ارفع ملفاً فيُحلَّل فوراً، أو جرّب العيّنة الاصطناعية الموسومة. الرفض صارم: غير رقمي/≤0/غير منتهٍ (مثل 1e-999) أو أعمدة إضافية تُرفض برسالة تحدد الصف، بلا حذف أو تطبيع صامت. النتائج mean/median/std وD10/D50/D90 وCV ومدرّج تكراري.":"Section 8: paste a one-column CSV headed exactly diameter_nm and press Analyze CSV, upload a file (analyzed immediately), or try the labelled synthetic sample. Rejection is strict: non-numeric/≤0/non-finite (e.g. 1e-999) or extra columns are rejected with a row-naming message, with no silent dropping or normalization. Outputs: mean/median/std, D10/D50/D90, CV and a histogram.";
+if(has("تصدير","أصدّر","اصدّر","export","download the results","نزّل النتائج"))
+return lang==="ar"?"قسم ٩ يصدّر فعلياً كل المدخلات والنتائج الحالية (وإحصاء CSV إن وُجد) كـCSV أو JSON ينزّل على جهازك، مع تعقيم CSV ضد حقن الصيغ.":"Section 9 actually exports all current inputs and results (plus CSV statistics if present) as CSV or JSON downloaded to your device, with CSV formula-injection sanitization.";
+if(has("حدود النماذج","حدود هذه النماذج","حدود هذا المختبر","model limits","limits of these models","these models' limits","models' limits","دقة النماذج","قياس حقيقي","real measurement"))
+return lang==="ar"?"كل النماذج تعليمية مبسّطة/تقريبية موسومة بحدود موثقة داخل كل قسم: معاملات مواد تقريبية، Brus يبالغ عند R الصغير، الانهيار صفيحة متوازية تهمل الحواف، ضوضاء براونية فقط، Stokes بلا انزلاق، √(Dt) مرتبة مقدار، نفق حاجز مستطيل، هيرتز بلا التصاق وليس Oliver–Pharr. ليست قياسات حقيقية ولا تصميم تصنيع ولا بديل FEM/TCAD.":"All models are labelled simplified/approximate educational models with documented limits in each section: approximate material parameters, Brus overestimates at small R, parallel-plate pull-in neglects fringing, Brownian noise only, no-slip Stokes, √(Dt) order-of-magnitude, rectangular-barrier tunneling, adhesion-free Hertz (not Oliver–Pharr). Not real measurements, fabrication design, or an FEM/TCAD substitute.";
+if(has("سلامة النانو","سلامة الجسيمات","nano safety","nanoparticle safety","سلامة المختبر"))
+return lang==="ar"?"سلامة نانو تعليمية عامة: المساحيق النانوية قد تكون خطر استنشاق — تهوية/شفط ومعدات وقاية حسب تقييم مخاطر مختبرك وSDS، تجنّب الغبار، ونفايات حسب قواعد مؤسستك. لا أقدّم تعليمات تصنيع.":"General educational nano-safety: nanopowders can be an inhalation hazard — ventilation/extraction and PPE per your lab risk assessment and SDS, avoid dust, waste per your institution's rules. I don't provide fabrication instructions.";
+if(has("مرتضى","mortada","مطور هذا","مطور المختبر","developer of this","تواصل مع المطور","contact the developer","انستغرام","instagram","@hd34"))
+return lang==="ar"?"المطور مرتضى / Developer Mortada — إنستغرام @hd34 (https://instagram.com/hd34)، هاتف +17633422732 و+447576061496. المنصة الموحدة: https://murtaza-omr.github.io/murtaza-engineering-labs/":"Developer Mortada / المطور مرتضى — Instagram @hd34 (https://instagram.com/hd34), phone +17633422732 and +447576061496. Unified platform: https://murtaza-omr.github.io/murtaza-engineering-labs/";
+if(has("نتائج المختبر","النتائج الحالية للمختبر","current lab results","current results of the lab","قيم المؤشرات","dashboard values"))return liveSummary();
+if(has("مرحبا","مرحباً","السلام عليكم","hello","hi sabouna","من أنت","من انت","who are you","اسمك"))
+return lang==="ar"?"أهلاً! أنا صابونة AI، مساعدة هذا المختبر. اسألني عن أقسامه وبياناته الحية، أو أي سؤال عام.":"Hi! I am Sabouna AI, this lab's assistant. Ask me about its sections and live data, or any general question.";
+return null;}
+let sabBusy=false;
+async function sabAsk(q){q=(q||"").trim();if(!q||sabBusy)return;
+sabAdd(q,"me");
+const local=localAnswer(q);
+if(local!==null){sabAdd(local,"bot");return;}
+sabBusy=true;
+const thinking=sabAdd(lang==="ar"?"صابونة AI تفكّر…":"Sabouna AI is thinking…","bot");
+const ctrl=("AbortController" in window)?new AbortController():null;
+const timer=ctrl?setTimeout(()=>ctrl.abort(),20000):null;
+try{const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:q,project:"LAB 46 — Nanotechnology & MEMS Engineering Lab (lab-nanotech-mems)",lang:lang,history:sabHistory.slice(-10)}),
+signal:ctrl?ctrl.signal:undefined});
+let data=null;try{data=await res.json();}catch(e){}
+if(data&&typeof data.reply==="string"&&data.reply){thinking.textContent=data.reply;
+sabHistory.push({role:"user",content:q},{role:"assistant",content:data.reply});
+while(sabHistory.length>10)sabHistory.shift();}
+else{thinking.textContent=(data&&typeof data.error==="string"&&data.error)?data.error:(lang==="ar"?"خدمة صابونة AI غير متاحة حالياً للأسئلة العامة — جرّب بعد قليل، أو اسألني عن هذا المختبر وبياناته الحية.":"The Sabouna AI service is currently unavailable for general questions — try again shortly, or ask me about this lab and its live data.");}
+}catch(err){thinking.textContent=lang==="ar"?"تعذّر الوصول لخدمة صابونة AI للأسئلة العامة حالياً — اسألني عن هذا المختبر وبياناته الحية، أو جرّب بعد قليل.":"Could not reach the Sabouna AI service for general questions right now — ask me about this lab and its live data, or try again shortly.";}
+finally{if(timer)clearTimeout(timer);sabBusy=false;}
+$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;}
+// ---- Init / wiring ----
+document.querySelectorAll("input[type=number]").forEach(inp=>{
+inp.addEventListener("input",()=>{if(["qdEg","qdMe","qdMh","qdEps"].includes(inp.id))$("qdMat").value="custom";compute();});
+inp.addEventListener("change",()=>{if(!state.invalid)logEvent("حُدّثت المدخلات وأُعيد الحساب","Inputs updated and recomputed");});});
+$("qdMat").addEventListener("change",e=>{const m=MATS[e.target.value];if(m){$("qdEg").value=m.Eg;$("qdMe").value=m.me;$("qdMh").value=m.mh;$("qdEps").value=m.eps;}
+compute();logEvent("بُدّلت مادة النقطة الكمومية (معاملات تقريبية موسومة)","Quantum-dot material changed (labelled approximate parameters)");});
+$("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";applyLang();logEvent("بُدّلت اللغة","Language toggled");});
+$("csvAnalyze").addEventListener("click",()=>analyzeCSV(false));
+$("csvSample").addEventListener("click",loadSample);
+$("heroSample").addEventListener("click",loadSample);
+$("csvClear").addEventListener("click",()=>{$("csvText").value="";csvStats=null;csvSynthetic=false;csvSorted=null;csvSnapshot=null;csvError=false;csvEdited=false;
+["csN","csMean","csMedian","csStd","csD10","csD90","csCV","csMinMax"].forEach(id=>set(id,"—"));
+$("csvStatus").innerHTML="";const cv=$("histChart");const{ctx,W,H}=setupCanvas(cv);ctx.clearRect(0,0,W,H);
+compute();logEvent("مُسحت بيانات CSV","CSV data cleared");});
+$("csvText").addEventListener("input",()=>{if(csvSnapshot!==null&&$("csvText").value!==csvSnapshot&&(csvStats||csvError)){
+csvStats=null;csvSynthetic=false;csvSorted=null;csvError=false;csvEdited=true;
+["csN","csMean","csMedian","csStd","csD10","csD90","csCV","csMinMax"].forEach(id=>set(id,"—"));
+const st=$("csvStatus");st.innerHTML="";const d=document.createElement("div");d.className="err";
+d.textContent=lang==="ar"?"⚠ عُدّل النص بعد التحليل — أُلغي الإحصاء السابق، اضغط «حلّل CSV» من جديد.":"⚠ Text edited after analysis — previous statistics invalidated; press Analyze CSV again.";
+st.appendChild(d);const cv=$("histChart");const o=setupCanvas(cv);o.ctx.clearRect(0,0,o.W,o.H);compute();}});
+$("csvFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+if(f.size>5*1024*1024){$("csvStatus").innerHTML="";const d=document.createElement("div");d.className="err";d.textContent=lang==="ar"?"✕ الملف أكبر من 5 MB — قسّمه.":"✕ File larger than 5 MB — split it.";$("csvStatus").appendChild(d);e.target.value="";return;}
+const reader=new FileReader();
+reader.onload=()=>{$("csvText").value=String(reader.result||"");analyzeCSV(false);};
+reader.onerror=()=>{$("csvStatus").innerHTML="";const d=document.createElement("div");d.className="err";d.textContent=lang==="ar"?"✕ تعذّرت قراءة الملف.":"✕ Could not read the file.";$("csvStatus").appendChild(d);};
+reader.readAsText(f);e.target.value="";});
+$("expCsv").addEventListener("click",exportCSV);
+$("expJson").addEventListener("click",exportJSON);
+$("sabBtn").addEventListener("click",()=>{const p=$("sabPanel");const open=p.classList.toggle("open");$("sabBtn").setAttribute("aria-expanded",String(open));if(open)$("sabInput").focus();});
+function closeSab(){$("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus();}
+$("sabClose").addEventListener("click",closeSab);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sabPanel").classList.contains("open"))closeSab();});
+$("sabForm").addEventListener("submit",e=>{e.preventDefault();const v=$("sabInput").value;$("sabInput").value="";sabAsk(v);});
+renderChips();
+sabAdd(lang==="ar"?"أهلاً! أنا صابونة AI. اسألني عن مختبر النانو وMEMS وبياناته الحية، أو أي سؤال عام.":"Hi! I am Sabouna AI. Ask me about the Nanotechnology & MEMS lab and its live data, or any general question.","bot");
+compute();
+logEvent("فُتح LAB 46 وحُسبت المؤشرات الـ18 من المدخلات الافتراضية","LAB 46 opened; 18 indicators computed from default inputs");
+if(reduced)drawHero(0);else rafId=requestAnimationFrame(loop);
+</script>
+</body>
+</html>
